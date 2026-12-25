@@ -1,11 +1,11 @@
 {
-  "created_at": "2026-12-25T11:17:56.431212+00:00",
-  "slug": "python-essentials-for-ai-agents",
+  "created_at": "2026-12-25T12:17:24.037774+00:00",
+  "slug": "how-to-build-ai-agents",
   "source_topic": {
-    "title": "Python Essentials for AI Agents – Tutorial",
-    "source": "youtube/freecodecamp.org",
-    "url": "https://www.youtube.com/watch?v=UsfpzxZNsPo",
-    "engagement": 2139.88,
+    "title": "How to Build AI Agents in Python - 3 Ways",
+    "source": "youtube/tech with tim",
+    "url": "https://www.youtube.com/watch?v=-RTgK6qX6A8",
+    "engagement": 428.5,
     "score": 15.9
   },
   "format": "long",
@@ -33,14 +33,14 @@
     "reason": "Prime Coding Tutorial Slot (6:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Python Essentials for AI Agents – Tutorial\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: How to Build AI Agents in Python - 3 Ways\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Python Essentials for AI Agents – Tutorial | Complete Coding Project & Source Code | FuzzuTech",
+  "video_title": "How to Build AI Agents in Python - 3 Ways | Complete Coding Project & Source Code | FuzzuTech",
   "thumbnail_headline": "BUILD THIS NOW",
   "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Python Essentials for AI Agents – Tutorial | Complete Coding Project & Source Code | FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Python Essentials for AI Agents – Tutorial\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "How to Build AI Agents in Python - 3 Ways | Complete Coding Project & Source Code | FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: How to Build AI Agents in Python - 3 Ways\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -62,7 +62,7 @@
   "scenes": [
     {
       "badge": "INTRO",
-      "headline": "Python Essentials for AI Agents – Tutorial",
+      "headline": "How to Build AI Agents in Python - 3 Ways",
       "filename": "main.py",
       "bullets": [
         "Step-by-step Hinglish coding guide",
@@ -70,7 +70,7 @@
         "Blog post with copy-paste guide"
       ],
       "code": "",
-      "narration": "Hello developers! Aaj ke FuzzuTech coding video mein hum step by step banayenge Python Essentials for AI Agents – Tutorial. Video ke end mein aapko complete source code GitHub aur Blogger par mil jayega."
+      "narration": "Hello developers! Aaj ke FuzzuTech coding video mein hum step by step banayenge How to Build AI Agents in Python - 3 Ways. Video ke end mein aapko complete source code GitHub aur Blogger par mil jayega."
     },
     {
       "badge": "SETUP",

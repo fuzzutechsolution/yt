@@ -1,60 +1,60 @@
 {
-  "fetched_at": "2026-12-25T11:17:56.428356+00:00",
+  "fetched_at": "2026-12-25T12:17:24.037158+00:00",
   "top_topics": [
     {
-      "title": "Python Essentials for AI Agents – Tutorial",
-      "source": "youtube/freecodecamp.org",
-      "url": "https://www.youtube.com/watch?v=UsfpzxZNsPo",
-      "engagement": 2139.88,
+      "title": "How to Build AI Agents in Python - 3 Ways",
+      "source": "youtube/tech with tim",
+      "url": "https://www.youtube.com/watch?v=-RTgK6qX6A8",
+      "engagement": 428.5,
       "score": 15.9
     },
     {
-      "title": "Top Five Cyber Security Python projects for Students and Beginners",
-      "source": "youtube/w j pearce",
-      "url": "https://www.youtube.com/watch?v=tbhYxd2sfAE",
-      "engagement": 261.56,
-      "score": 13.58
+      "title": "Python for Cybersecurity (Intermediate) Building your own Automated Vulnerability Scanner (Tutorial)",
+      "source": "youtube/nick ",
+      "url": "https://www.youtube.com/watch?v=v_xpHzNdzW4",
+      "engagement": 12.626666666666667,
+      "score": 15.21
     },
     {
-      "title": "3 Python Projects to Add in Your Resume (Beginner to Advanced + AI) | Sagar Chouksey",
-      "source": "youtube/coding with sagar",
-      "url": "https://www.youtube.com/watch?v=MBGhJFTULBo",
-      "engagement": 1135.8133333333333,
-      "score": 13.3
-    },
-    {
-      "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
-      "source": "youtube/tech with tim",
-      "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
-      "engagement": 7401.906666666667,
-      "score": 13.1
+      "title": "How to Build 24/7 AI Agent with Claude Code (Claude AI Agents Tutorial)",
+      "source": "youtube/ai master",
+      "url": "https://www.youtube.com/watch?v=f_n8uwLBtms",
+      "engagement": 832.1,
+      "score": 13.5
     },
     {
       "title": "Build a Local AI Agent in 10 Minutes using Python",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=ByWCsa8DbF8",
-      "engagement": 1487.2466666666667,
+      "engagement": 1487.2733333333333,
       "score": 13.1
     },
     {
-      "title": "The Complete Dart & Flutter Developer Course | Full Tutorial For Beginners to Advanced",
-      "source": "youtube/rivaan ranawat",
-      "url": "https://www.youtube.com/watch?v=CzRQ9mnmh44",
-      "engagement": 13058.98,
-      "score": 12.9
+      "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
+      "source": "youtube/tech with tim",
+      "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
+      "engagement": 7402.406666666667,
+      "score": 13.1
     },
     {
-      "title": "Python for Cyber Security FULL Course in 3 Hours with Practical - 2025 Edition",
-      "source": "youtube/wscube cyber security",
-      "url": "https://www.youtube.com/watch?v=VNvNuIDrZo0",
-      "engagement": 1006.3933333333333,
+      "title": "Python Cybersecurity Project: Build a User Authentication System.",
+      "source": "youtube/labcyber",
+      "url": "https://www.youtube.com/watch?v=79ZNd0mWons",
+      "engagement": 1.6333333333333333,
+      "score": 12.91
+    },
+    {
+      "title": "20 God-Tier Cybersecurity Projects That Will Get You Hired",
+      "source": "youtube/mad hat",
+      "url": "https://www.youtube.com/watch?v=mtVUHLUPzZI",
+      "engagement": 978.46,
       "score": 12.9
     },
     {
       "title": "Build Your First AI Agent in Python (Step by Step)",
       "source": "youtube/kevin stratvert",
       "url": "https://www.youtube.com/watch?v=YKPO2S6j7MM",
-      "engagement": 300.24666666666667,
+      "engagement": 300.26,
       "score": 12.6
     }
   ]
