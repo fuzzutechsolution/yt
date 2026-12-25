@@ -182,11 +182,11 @@ def run_pipeline(
             failed_uploads.append(f"github: {exc}")
 
     if do_publish_blogger:
-        print(f"      Publishing draft to Blogger Blog ID {config.BLOGGER_BLOG_ID}...")
+        print(f"      Scheduling viral SEO post on Blogger Blog ID {config.BLOGGER_BLOG_ID}...")
         try:
-            bl_res = publish_to_blogger(plan, blog_html_path, is_draft=True)
+            bl_res = publish_to_blogger(plan, blog_html_path, is_draft=False)
             publish_results["blogger"] = bl_res
-            print(f"      BLOGGER SUCCESS: {bl_res.get('url')} ({bl_res.get('status')})")
+            print(f"      BLOGGER SUCCESS: {bl_res.get('url')} ({bl_res.get('status')}, for={bl_res.get('scheduled_for')})")
         except Exception as exc:
             print(f"      BLOGGER PUBLISH FAILED: {exc}")
             publish_results["blogger"] = {"error": str(exc)}
