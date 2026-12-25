@@ -1,0 +1,104 @@
+{
+  "analyzed_at": "2026-12-25T11:17:31.527847+00:00",
+  "channel_name": "FuzzuTech",
+  "channel_url": "https://www.youtube.com/@fuzzutech",
+  "total_long_videos_scanned": 30,
+  "total_shorts_scanned": 20,
+  "avg_long_video_views": 232.7,
+  "top_long_videos": [
+    {
+      "id": "5dayj_nJ5H8",
+      "title": "10 Python Projects That Can Get You Hired in 2026 | Beginner to Advanced Projects",
+      "views": 1500,
+      "duration_sec": 216,
+      "url": "https://www.youtube.com/watch?v=5dayj_nJ5H8"
+    },
+    {
+      "id": "GfwGy3fDdsQ",
+      "title": "Build Flutter Login & Register App with MySQL + PHP | Complete Authentication System",
+      "views": 1100,
+      "duration_sec": 179,
+      "url": "https://www.youtube.com/watch?v=GfwGy3fDdsQ"
+    },
+    {
+      "id": "J9qIUvvvD74",
+      "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
+      "views": 615,
+      "duration_sec": 1344,
+      "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
+    },
+    {
+      "id": "2Y1-qxADHWQ",
+      "title": "Build a Beautiful Flutter Login Screen 🔥 | Flutter Beginner Course Episode 3 🚀",
+      "views": 495,
+      "duration_sec": 695,
+      "url": "https://www.youtube.com/watch?v=2Y1-qxADHWQ"
+    },
+    {
+      "id": "ul7aPro23KQ",
+      "title": "Build Your First Flutter App in just 10 Minutes 🚀 | Beginner Friendly Flutter Tutorial #Flutter",
+      "views": 411,
+      "duration_sec": 860,
+      "url": "https://www.youtube.com/watch?v=ul7aPro23KQ"
+    }
+  ],
+  "recent_shorts": [
+    {
+      "id": "mX1a0JnHtwY",
+      "title": "UPI QR Code ke andar kya likha hota hai? 👀🔥 #python #upi #coding #fuzzutech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/mX1a0JnHtwY"
+    },
+    {
+      "id": "MKw-NGUIn98",
+      "title": "WhatsApp Hack? Stay Protected! 🔐 #CyberSecurity #Shorts",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/MKw-NGUIn98"
+    },
+    {
+      "id": "3grE9dMdYYc",
+      "title": "Your Password Is Safe? 🔐😱 #Python #CyberSecurity #Shorts",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/3grE9dMdYYc"
+    },
+    {
+      "id": "C3JUCeRXgQQ",
+      "title": "Quantum Computer kitna powerful hai? 🤯 #QuantumComputing #Shorts",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/C3JUCeRXgQQ"
+    },
+    {
+      "id": "RwpEkoyk5y0",
+      "title": "What if your identity was stolen before birth? 😱 #CyberSecurity #Shorts",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/RwpEkoyk5y0"
+    }
+  ],
+  "winning_keywords": [
+    "flutter",
+    "python",
+    "projects",
+    "login",
+    "advanced",
+    "get",
+    "hired",
+    "register",
+    "mysql",
+    "php",
+    "authentication",
+    "system"
+  ],
+  "duration_bucket_avg_views": {
+    "under_5_min": 304.6,
+    "5_to_15_min": 196.4,
+    "15_to_40_min": 160.2,
+    "over_40_min": 200.0
+  },
+  "best_duration_bucket": "under_5_min",
+  "content_pillars": [
+    "Python Cybersecurity & Utility Projects",
+    "Flutter & Dart Mobile App Builds",
+    "AI Tools, Agents & Automation",
+    "Quick Tech Curiosity & Coding Logic Shorts"
+  ]
+}

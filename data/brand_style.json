@@ -1,0 +1,88 @@
+{
+  "source_videos": [
+    {
+      "id": "5dayj_nJ5H8",
+      "title": "10 Python Projects That Can Get You Hired in 2026 | Beginner to Advanced Projects",
+      "views": 1500,
+      "path": "c:\\D Drive\\Automation\\assets\\channel_style\\5dayj_nJ5H8.jpg"
+    },
+    {
+      "id": "GfwGy3fDdsQ",
+      "title": "Build Flutter Login & Register App with MySQL + PHP | Complete Authentication System",
+      "views": 1100,
+      "path": "c:\\D Drive\\Automation\\assets\\channel_style\\GfwGy3fDdsQ.jpg"
+    },
+    {
+      "id": "J9qIUvvvD74",
+      "title": "Build a Secure Password Manager in Python \ud83d\udd10 | Encryption + GUI Project",
+      "views": 615,
+      "path": "c:\\D Drive\\Automation\\assets\\channel_style\\J9qIUvvvD74.jpg"
+    },
+    {
+      "id": "2Y1-qxADHWQ",
+      "title": "Build a Beautiful Flutter Login Screen \ud83d\udd25 | Flutter Beginner Course Episode 3 \ud83d\ude80",
+      "views": 495,
+      "path": "c:\\D Drive\\Automation\\assets\\channel_style\\2Y1-qxADHWQ.jpg"
+    },
+    {
+      "id": "ul7aPro23KQ",
+      "title": "Build Your First Flutter App in just 10 Minutes \ud83d\ude80 | Beginner Friendly Flutter Tutorial #Flutter",
+      "views": 411,
+      "path": "c:\\D Drive\\Automation\\assets\\channel_style\\ul7aPro23KQ.jpg"
+    }
+  ],
+  "top_dark_bg": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      0,
+      16
+    ],
+    [
+      0,
+      16,
+      40
+    ]
+  ],
+  "top_vibrant_accents": [
+    [
+      240,
+      224,
+      0
+    ],
+    [
+      48,
+      16,
+      128
+    ],
+    [
+      0,
+      16,
+      128
+    ],
+    [
+      32,
+      16,
+      128
+    ],
+    [
+      0,
+      16,
+      144
+    ],
+    [
+      16,
+      16,
+      128
+    ]
+  ]
+}

@@ -1,0 +1,109 @@
+name: FuzzuTech Daily 24x7 Automation
+
+# Runs automatically in the cloud even when your laptop is OFF!
+# Daily schedule (IST = UTC + 5:30):
+#   12:30 PM IST (07:00 UTC) -> Short #1 (funnel traffic)
+#   06:30 PM IST (13:00 UTC) -> Long 16:9 Coding Video (4K watch hours!)
+#   08:00 PM IST (14:30 UTC) -> Short #2 (night peak)
+on:
+  schedule:
+    - cron: "0 7 * * *"     # 12:30 PM IST -> Short #1
+    - cron: "0 13 * * *"    # 06:30 PM IST -> Long Video
+    - cron: "30 14 * * *"   # 08:00 PM IST -> Short #2
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Video format (long or short)"
+        required: true
+        default: "long"
+        type: choice
+        options:
+          - long
+          - short
+      topic:
+        description: "Optional custom topic"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Install Python dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Restore Google OAuth secrets
+        env:
+          CLIENT_SECRETS_JSON: ${{ secrets.CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          BLOGGER_TOKEN_JSON: ${{ secrets.BLOGGER_TOKEN_JSON }}
+        run: |
+          if [ -n "$CLIENT_SECRETS_JSON" ]; then printf '%s' "$CLIENT_SECRETS_JSON" > client_secrets.json; fi
+          if [ -n "$YOUTUBE_TOKEN_JSON" ]; then printf '%s' "$YOUTUBE_TOKEN_JSON" > youtube_token.json; fi
+          if [ -n "$BLOGGER_TOKEN_JSON" ]; then printf '%s' "$BLOGGER_TOKEN_JSON" > blogger_token.json; fi
+
+      - name: Determine format for this slot
+        id: slot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "fmt=${{ github.event.inputs.format }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 13 * * *" ]; then
+            echo "fmt=long" >> "$GITHUB_OUTPUT"
+          else
+            echo "fmt=short" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run FuzzuTech Automation Pipeline
+        env:
+          BLOGGER_BLOG_ID: "5868977856831527686"
+          GITHUB_REPO_URL: "https://github.com/fuzzutechsolution/yt"
+          UPLOAD_PRIVACY_STATUS: "private"
+        run: |
+          TOPIC_ARG=""
+          if [ -n "${{ github.event.inputs.topic }}" ]; then
+            TOPIC_ARG='--topic "${{ github.event.inputs.topic }}"'
+          fi
+          eval python run_pipeline.py --format "${{ steps.slot.outputs.fmt }}" --upload --publish-blogger $TOPIC_ARG
+
+      - name: Copy generated code bundle into repo & push
+        run: |
+          LATEST=$(ls -dt output/*/ | head -n 1)
+          if [ -d "${LATEST}code" ]; then
+            cp -r "${LATEST}code/"* .
+            git config user.name "fuzzutech-bot"
+            git config user.email "bot@fuzzutech.local"
+            git add -A
+            git diff --cached --quiet || git commit -m "Auto: add project code $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Upload generated video & Instagram Reel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzzutech-output-${{ github.run_id }}
+          retention-days: 7
+          path: |
+            output/*/video.mp4
+            output/*/thumbnail.jpg
+            output/*/instagram_reel.mp4
+            output/*/instagram_caption.txt
+            output/*/blog_post.html
+            output/*/REPORT.md
