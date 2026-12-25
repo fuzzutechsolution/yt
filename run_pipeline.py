@@ -157,14 +157,18 @@ def run_pipeline(
     }
     youtube_url: str | None = None
 
+    failed_uploads: list[str] = []
     if do_upload_yt or config.AUTO_UPLOAD_ENABLED:
         print("[7/7] Uploading to YouTube...")
         try:
             yt_res = upload_video(Path(video_info["video_path"]), thumb_path, plan)
             publish_results["youtube"] = yt_res
             youtube_url = yt_res.get("video_url")
+            print(f"      YOUTUBE SUCCESS: {youtube_url} (status={yt_res.get('privacy_status')}, scheduled={yt_res.get('scheduled_publish_at_utc')})")
         except Exception as exc:
+            print(f"      YOUTUBE UPLOAD FAILED: {exc}")
             publish_results["youtube"] = {"error": str(exc)}
+            failed_uploads.append(f"youtube: {exc}")
 
     blog_html_path = generate_blog_post_html(plan, run_dir, gh_info, youtube_url=youtube_url)
 
@@ -173,14 +177,20 @@ def run_pipeline(
         try:
             publish_results["github"] = push_to_github(plan, Path(gh_info["bundle_dir"]))
         except Exception as exc:
+            print(f"      GITHUB PUSH FAILED: {exc}")
             publish_results["github"] = {"error": str(exc)}
+            failed_uploads.append(f"github: {exc}")
 
     if do_publish_blogger:
         print(f"      Publishing draft to Blogger Blog ID {config.BLOGGER_BLOG_ID}...")
         try:
-            publish_results["blogger"] = publish_to_blogger(plan, blog_html_path, is_draft=True)
+            bl_res = publish_to_blogger(plan, blog_html_path, is_draft=True)
+            publish_results["blogger"] = bl_res
+            print(f"      BLOGGER SUCCESS: {bl_res.get('url')} ({bl_res.get('status')})")
         except Exception as exc:
+            print(f"      BLOGGER PUBLISH FAILED: {exc}")
             publish_results["blogger"] = {"error": str(exc)}
+            failed_uploads.append(f"blogger: {exc}")
 
     metadata = {
         "channel_analysis": channel_report,
@@ -197,6 +207,8 @@ def run_pipeline(
 
     print(f"\nDONE! Complete multi-platform package saved in:\n  {run_dir}")
     print(f"Report: {report_path}\n")
+    if failed_uploads:
+        raise RuntimeError("One or more platform publishes failed: " + " | ".join(failed_uploads))
     return run_dir
 
 

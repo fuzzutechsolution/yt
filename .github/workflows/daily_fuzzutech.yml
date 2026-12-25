@@ -7,9 +7,9 @@ name: FuzzuTech Daily 24x7 Automation
 #   08:00 PM IST (14:30 UTC) -> Short #2 (night peak)
 on:
   schedule:
-    - cron: "0 7 * * *"     # 12:30 PM IST -> Short #1
-    - cron: "0 13 * * *"    # 06:30 PM IST -> Long Video
-    - cron: "30 14 * * *"   # 08:00 PM IST -> Short #2
+    - cron: "17 7 * * *"    # ~12:47 PM IST -> Short #1 (off-peak for reliable GitHub trigger)
+    - cron: "11 13 * * *"   # ~06:41 PM IST -> Long Video (4K watch hours!)
+    - cron: "41 14 * * *"   # ~08:11 PM IST -> Short #2
   workflow_dispatch:
     inputs:
       format:
@@ -65,7 +65,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "fmt=${{ github.event.inputs.format }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "0 13 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "11 13 * * *" ]; then
             echo "fmt=long" >> "$GITHUB_OUTPUT"
           else
             echo "fmt=short" >> "$GITHUB_OUTPUT"
