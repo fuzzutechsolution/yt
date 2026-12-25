@@ -91,8 +91,11 @@ jobs:
             git config user.name "fuzzutech-bot"
             git config user.email "bot@fuzzutech.local"
             git add -A
-            git diff --cached --quiet || git commit -m "Auto: add project code $(date -u +%Y-%m-%d)"
-            git push
+            if ! git diff --cached --quiet; then
+              git commit -m "Auto: add project code $(date -u +%Y-%m-%d)"
+              git pull --rebase --autostash origin main || true
+              git push
+            fi
           fi
 
       - name: Upload generated video & Instagram Reel artifacts
