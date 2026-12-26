@@ -1,19 +1,19 @@
 {
-  "fetched_at": "2026-12-26T09:33:46.138844+00:00",
+  "fetched_at": "2026-12-26T09:45:13.175329+00:00",
   "top_topics": [
     {
       "title": "How to Build AI Agents in Python - 3 Ways",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=-RTgK6qX6A8",
-      "engagement": 429.58666666666664,
+      "engagement": 429.52,
       "score": 15.9
     },
     {
-      "title": "Python for Cybersecurity (Intermediate) Building your own Automated Vulnerability Scanner (Tutorial)",
-      "source": "youtube/nick ",
-      "url": "https://www.youtube.com/watch?v=v_xpHzNdzW4",
-      "engagement": 12.693333333333333,
-      "score": 15.21
+      "title": "Python for Hackers FULL COURSE – Practical Cybersecurity & Automation",
+      "source": "youtube/acw360",
+      "url": "https://www.youtube.com/watch?v=ZQXCXgZNnPk",
+      "engagement": 21.94,
+      "score": 15.38
     },
     {
       "title": "Top Five Cyber Security Python projects for Students and Beginners",
@@ -26,21 +26,21 @@
       "title": "How to Build 24/7 AI Agent with Claude Code (Claude AI Agents Tutorial)",
       "source": "youtube/ai master",
       "url": "https://www.youtube.com/watch?v=f_n8uwLBtms",
-      "engagement": 881.6666666666666,
+      "engagement": 882.1466666666666,
       "score": 13.5
     },
     {
       "title": "Build a Local AI Agent in 10 Minutes using Python",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=ByWCsa8DbF8",
-      "engagement": 1490.34,
+      "engagement": 1490.4733333333334,
       "score": 13.1
     },
     {
       "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
-      "engagement": 7414.053333333333,
+      "engagement": 7414.246666666667,
       "score": 13.1
     },
     {
