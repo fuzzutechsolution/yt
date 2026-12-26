@@ -104,10 +104,42 @@ def upload_video(
         except Exception as exc:
             print(f"[youtube_uploader] Warning: thumbnail upload failed: {exc}")
 
+    # Post an engaging SEO comment (note: YouTube blocks comments on private videos until published)
+    comment_posted = False
+    slug = str(plan.get("slug", ""))
+    gh_url = f"{config.GITHUB_REPO_URL}/tree/{config.GITHUB_BRANCH}/{slug}" if slug else config.GITHUB_REPO_URL
+    tags_line = " ".join(plan.get("hashtags", ["#FuzzuTech", "#Python", "#Coding"]))
+    seo_comment = (
+        f"📂 Complete FREE Source Code (GitHub):\n{gh_url}\n\n"
+        f"📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/{config.BLOGGER_BLOG_ID}\n\n"
+        f"👇 Comment \"CODE\" agar aapko koi error aaye ya next project kis topic par chahiye?\n"
+        f"{tags_line}"
+    )
+    try:
+        youtube.commentThreads().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "videoId": video_id,
+                    "topLevelComment": {
+                        "snippet": {
+                            "textOriginal": seo_comment,
+                        }
+                    },
+                }
+            },
+        ).execute()
+        comment_posted = True
+        print("[youtube_uploader] SEO comment posted successfully!")
+    except Exception as exc:
+        print(f"[youtube_uploader] Note: SEO comment skipped (YouTube disables comments on private/scheduled videos until live): {exc}")
+
     return {
         "video_id": video_id,
         "video_url": video_url,
         "privacy_status": privacy,
         "scheduled_publish_at_utc": status_body.get("publishAt"),
         "thumbnail_uploaded": thumb_uploaded,
+        "seo_comment_posted": comment_posted,
+        "seo_comment_draft": seo_comment,
     }
