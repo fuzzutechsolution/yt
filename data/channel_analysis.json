@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-26T09:45:07.768908+00:00",
+  "analyzed_at": "2026-12-26T14:15:36.470870+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 233.5,
+  "avg_long_video_views": 225.0,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -44,6 +44,12 @@
   ],
   "recent_shorts": [
     {
+      "id": "dKj6m3vMA5U",
+      "title": "How to Build AI Agents in Python - 3 Ways! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/dKj6m3vMA5U"
+    },
+    {
       "id": "mX1a0JnHtwY",
       "title": "UPI QR Code ke andar kya likha hota hai? 👀🔥 #python #upi #coding #fuzzutech",
       "views": 0,
@@ -66,12 +72,6 @@
       "title": "Quantum Computer kitna powerful hai? 🤯 #QuantumComputing #Shorts",
       "views": 0,
       "url": "https://www.youtube.com/shorts/C3JUCeRXgQQ"
-    },
-    {
-      "id": "RwpEkoyk5y0",
-      "title": "What if your identity was stolen before birth? 😱 #CyberSecurity #Shorts",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/RwpEkoyk5y0"
     }
   ],
   "winning_keywords": [
@@ -89,7 +89,7 @@
     "system"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 304.9,
+    "under_5_min": 283.8,
     "5_to_15_min": 197.3,
     "15_to_40_min": 161.7,
     "over_40_min": 201.0

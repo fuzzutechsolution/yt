@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-26T09:45:13.175624+00:00",
-  "slug": "how-to-build-ai-agents",
+  "created_at": "2026-12-26T14:15:41.361575+00:00",
+  "slug": "python-for-cybersecurity-intermediate-building",
   "source_topic": {
-    "title": "How to Build AI Agents in Python - 3 Ways",
-    "source": "youtube/tech with tim",
-    "url": "https://www.youtube.com/watch?v=-RTgK6qX6A8",
-    "engagement": 429.52,
-    "score": 15.9
+    "title": "Python for Cybersecurity (Intermediate) Building your own Automated Vulnerability Scanner (Tutorial)",
+    "source": "youtube/nick ",
+    "url": "https://www.youtube.com/watch?v=v_xpHzNdzW4",
+    "engagement": 12.693333333333333,
+    "score": 15.21
   },
   "format": "short",
   "resolution": [
@@ -16,31 +16,31 @@
   "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
   "planner_engine": "free_local_coding_engine",
   "bgm": {
-    "mood": "Clean Modern Tech Lo-Fi / Coding Beat (No Copyright)",
-    "suggested_search": "YouTube Audio Library: Ambient Coding Lo-Fi 90 BPM",
-    "base_freq": 130.81,
+    "mood": "Suspenseful Security Minimal Pulse (No Copyright)",
+    "suggested_search": "YouTube Audio Library: Dark Digital Tension 100 BPM",
+    "base_freq": 98.0,
     "chord_freqs": [
-      130.81,
-      196.0,
-      261.63
+      98.0,
+      146.83,
+      196.0
     ],
-    "pulse_hz": 1.25,
-    "id": "tech_focus"
+    "pulse_hz": 1.75,
+    "id": "alert_minimal"
   },
   "publish_schedule": {
-    "publish_ist": "2026-12-26 07:30 PM IST",
-    "publish_at_utc": "2026-12-26T14:00:00Z",
+    "publish_ist": "2026-12-27 07:30 PM IST",
+    "publish_at_utc": "2026-12-27T14:00:00Z",
     "reason": "Evening Peak (7:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: How to Build AI Agents in Python - 3 Ways\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Python for Cybersecurity (Intermediate) Building your own Automated Vulnerability Scanner (Tutorial)\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "How to Build AI Agents in Python - 3 Ways! Must Watch #Shorts #FuzzuTech",
+  "video_title": "Python for Cybersecurity (Intermediate) Building your own! Must Watch #Shorts #FuzzuTech",
   "thumbnail_headline": "CODE HACK 2026",
   "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "How to Build AI Agents in Python - 3 Ways! Must Watch #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: How to Build AI Agents in Python - 3 Ways\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "Python for Cybersecurity (Intermediate) Building your own! Must Watch #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Python for Cybersecurity (Intermediate) Building your own Automated Vulnerability Scanner (Tutorial)\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -51,7 +51,9 @@
     "github project",
     "learn coding",
     "software developer india",
-    "programming tutorial"
+    "programming tutorial",
+    "ethical hacking",
+    "cyber safety"
   ],
   "hashtags": [
     "#FuzzuTech",
@@ -65,11 +67,11 @@
       "headline": "Ye Coding Trick Miss Mat Karo!",
       "filename": "main.py",
       "bullets": [
-        "How to Build AI Agents in Python - 3 Ways",
+        "Python for Cybersecurity (Intermediate) Building your own",
         "Code Blogger & GitHub par milega"
       ],
       "code": "",
-      "narration": "Ruko! How to Build AI Agents in Python - 3 Ways ke baare mein ye practical trick aapko zaroor pata honi chahiye, aur iska complete code description aur GitHub par bilkul free hai."
+      "narration": "Ruko! Python for Cybersecurity (Intermediate) Building your own ke baare mein ye practical trick aapko zaroor pata honi chahiye, aur iska complete code description aur GitHub par bilkul free hai."
     },
     {
       "badge": "CODE",
