@@ -657,9 +657,10 @@ def generate_video(plan: dict[str, Any], run_dir: Path) -> dict[str, Any]:
     ass_path = work_dir / "captions.ass"
     _build_ass_file(ass_path, ass_cues, width, height)
 
-    # Final pass: burn-in dynamic subtitles + mix voiceover & ambient BGM
+    # Final pass: burn-in dynamic subtitles + 4K Lanczos upscale + high-bitrate audio/video (unlocks YouTube VP9 4K!)
     final_mp4 = run_dir / "video.mp4"
     ass_escaped = _escape_ass_path(ass_path)
+    out_w, out_h = (2160, 3840) if height > width else (3840, 2160)
     subprocess.run(
         [
             "ffmpeg", "-y",
@@ -667,12 +668,12 @@ def generate_video(plan: dict[str, Any], run_dir: Path) -> dict[str, Any]:
             "-i", str(merged_vo),
             "-i", str(bgm_wav),
             "-filter_complex",
-            f"[0:v]subtitles='{ass_escaped}'[vout];"
+            f"[0:v]subtitles='{ass_escaped}',scale={out_w}:{out_h}:flags=lanczos,unsharp=5:5:0.6:3:3:0.3[vout];"
             "[1:a]volume=1.0[vo];[2:a]volume=0.30[bg];"
             "[vo][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
             "-map", "[vout]", "-map", "[aout]",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-            "-c:a", "aac", "-b:a", "192k",
+            "-c:v", "libx264", "-preset", "superfast", "-crf", "19", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "256k",
             "-shortest", "-movflags", "+faststart",
             str(final_mp4),
         ],
@@ -683,7 +684,7 @@ def generate_video(plan: dict[str, Any], run_dir: Path) -> dict[str, Any]:
         "video_path": str(final_mp4),
         "captions_path": str(srt_path),
         "duration_sec": round(_probe_duration(final_mp4), 2),
-        "resolution": f"{width}x{height}",
+        "resolution": f"{out_w}x{out_h} (4K)",
         "voice": voice,
-        "effects": "xfade transitions + alternating Ken Burns motion + vignette + dynamic ASS subtitles",
+        "effects": "4K VP9-ready Lanczos + xfade transitions + alternating Ken Burns motion + vignette + dynamic ASS subtitles",
     }

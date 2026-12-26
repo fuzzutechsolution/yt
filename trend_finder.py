@@ -181,11 +181,32 @@ def _fetch_youtube_competitor_trends(per_query: int = 8) -> list[dict[str, Any]]
     return topics
 
 
+def _load_used_topics() -> set[str]:
+    path = config.DATA_DIR / "used_topics.json"
+    if not path.exists():
+        return set()
+    try:
+        items = json.loads(path.read_text(encoding="utf-8"))
+        return {str(t).strip().lower() for t in items}
+    except Exception:
+        return set()
+
+
+def _record_used_topic(title: str) -> None:
+    path = config.DATA_DIR / "used_topics.json"
+    used = list(_load_used_topics())
+    key = title.strip().lower()
+    if key and key not in used:
+        used.append(key)
+    path.write_text(json.dumps(used[-200:], indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def find_trending_topics(channel_report: dict[str, Any] | None = None, top_k: int = 10) -> list[dict[str, Any]]:
-    """Fetch, score, and rank trending topics from OTHER YouTube channels + Dev.to + HN."""
+    """Fetch, score, and rank UNIQUE trending topics (never repeats previously used ideas!)."""
     winning_keywords = (channel_report or {}).get("winning_keywords", [])
+    used_topics = _load_used_topics()
     raw = (
-        _fetch_youtube_competitor_trends(per_query=6)
+        _fetch_youtube_competitor_trends(per_query=8)
         + _fetch_devto_topics(limit=24)
         + _fetch_hackernews_topics(limit=16)
     )
@@ -195,7 +216,7 @@ def find_trending_topics(channel_report: dict[str, Any] | None = None, top_k: in
     for item in raw:
         title = item["title"]
         key = title.lower()
-        if not title or key in seen:
+        if not title or key in seen or key in used_topics:
             continue
         seen.add(key)
         score = _score_topic(title, item.get("engagement", 0.0), winning_keywords)
@@ -210,6 +231,8 @@ def find_trending_topics(channel_report: dict[str, Any] | None = None, top_k: in
 
     scored.sort(key=lambda x: x["score"], reverse=True)
     results = scored[:top_k] if scored else FALLBACK_TOPICS
+    if results:
+        _record_used_topic(results[0]["title"])
 
     payload = {
         "fetched_at": datetime.now(timezone.utc).isoformat(),

@@ -59,8 +59,26 @@ def _wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, 
     return lines
 
 
+def _smart_thumbnail_headline(plan: dict[str, Any]) -> str:
+    """Create a punchy, unique, high-CTR 2-4 word headline tailored to the topic."""
+    title = str((plan.get("source_topic") or {}).get("title") or plan.get("video_title") or "").lower()
+    if "agent" in title:
+        return "BUILD AI AGENT"
+    if "flutter" in title and "ai" in title:
+        return "FLUTTER + AI APP"
+    if "flutter" in title:
+        return "FLUTTER PRO APP"
+    if any(k in title for k in ("hack", "cyber", "security", "phishing", "scam", "password")):
+        return "CYBER HACK LAB"
+    if "automation" in title or "automate" in title:
+        return "AUTO BOT 2026"
+    if "python" in title:
+        return "PYTHON PROJECT"
+    return str(plan.get("thumbnail_headline") or "BUILD THIS NOW").upper()
+
+
 def generate_thumbnail(plan: dict[str, Any], out_path: Path) -> Path:
-    """Create a polished 1280x720 cyber-tech YouTube thumbnail."""
+    """Create a polished, high-CTR 1280x720 clickable YouTube thumbnail."""
     w, h = 1280, 720
     # Use universal Google Flow background from assets/flow_backgrounds/ if present, else FuzzuTech gradient
     flow_bg = _pick_flow_background(w, h)
@@ -125,18 +143,23 @@ def generate_thumbnail(plan: dict[str, Any], out_path: Path) -> Path:
     draw.rounded_rectangle((62, 62, 370, 122), radius=30, fill=config.THEME["accent_cyan"] + (255,))
     draw.text((92, 74), f"{config.CHANNEL_NAME.upper()}  •  PRO", font=badge_font, fill=(8, 13, 28, 255))
 
-    # Main giant headline
-    headline = str(plan.get("thumbnail_headline") or "TECH HACK 2026").upper()
-    headline_font = _load_font(88, bold=True)
-    lines = _wrap_text(draw, headline, headline_font, max_width=640)[:3]
+    # Main giant headline (unique, high-CTR 2-tone WHITE + YELLOW with dark outline stroke)
+    headline = _smart_thumbnail_headline(plan)
+    headline_font = _load_font(94, bold=True)
+    lines = _wrap_text(draw, headline, headline_font, max_width=660)[:3]
 
-    y = 190
+    y = 185
     for idx, line in enumerate(lines):
-        # Drop shadow
-        draw.text((66, y + 6), line, font=headline_font, fill=(0, 0, 0, 190))
+        # Crisp dark stroke + shadow for max mobile CTR
+        draw.text((66, y + 8), line, font=headline_font, fill=(0, 0, 0, 210))
         color = config.THEME["accent_amber"] if idx == len(lines) - 1 else config.THEME["text_primary"]
-        draw.text((60, y), line, font=headline_font, fill=color + (255,))
-        y += 102
+        draw.text((60, y), line, font=headline_font, fill=color + (255,), stroke_width=4, stroke_fill=(2, 11, 31, 255))
+        y += 108
+
+    # High-CTR corner "4K • FREE CODE" sticker badge
+    stk_font = _load_font(26, bold=True)
+    draw.rounded_rectangle((1010, 48, 1236, 102), radius=14, fill=(220, 38, 38, 255), outline=(255, 255, 255, 220), width=2)
+    draw.text((1034, 60), "4K • FREE CODE", font=stk_font, fill=(255, 255, 255, 255))
 
     # Subtext pill
     subtext = str(plan.get("thumbnail_subtext") or "PYTHON • AI • CODING").upper()
