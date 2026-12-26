@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-26T14:15:36.470870+00:00",
+  "analyzed_at": "2026-12-26T18:00:44.530259+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 225.0,
+  "avg_long_video_views": 225.6,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -23,7 +23,7 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 619,
+      "views": 620,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
@@ -37,7 +37,7 @@
     {
       "id": "ul7aPro23KQ",
       "title": "Build Your First Flutter App in just 10 Minutes 🚀 | Beginner Friendly Flutter Tutorial #Flutter",
-      "views": 412,
+      "views": 413,
       "duration_sec": 860,
       "url": "https://www.youtube.com/watch?v=ul7aPro23KQ"
     }
@@ -89,10 +89,10 @@
     "system"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 283.8,
-    "5_to_15_min": 197.3,
-    "15_to_40_min": 161.7,
-    "over_40_min": 201.0
+    "under_5_min": 284.1,
+    "5_to_15_min": 197.4,
+    "15_to_40_min": 163.0,
+    "over_40_min": 203.0
   },
   "best_duration_bucket": "under_5_min",
   "content_pillars": [
