@@ -1,61 +1,61 @@
 {
-  "fetched_at": "2026-12-25T18:00:47.780670+00:00",
+  "fetched_at": "2026-12-26T09:33:46.138844+00:00",
   "top_topics": [
     {
       "title": "How to Build AI Agents in Python - 3 Ways",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=-RTgK6qX6A8",
-      "engagement": 428.82666666666665,
+      "engagement": 429.58666666666664,
       "score": 15.9
     },
     {
       "title": "Python for Cybersecurity (Intermediate) Building your own Automated Vulnerability Scanner (Tutorial)",
       "source": "youtube/nick ",
       "url": "https://www.youtube.com/watch?v=v_xpHzNdzW4",
-      "engagement": 12.66,
+      "engagement": 12.693333333333333,
       "score": 15.21
+    },
+    {
+      "title": "Top Five Cyber Security Python projects for Students and Beginners",
+      "source": "youtube/w j pearce",
+      "url": "https://www.youtube.com/watch?v=tbhYxd2sfAE",
+      "engagement": 261.64666666666665,
+      "score": 13.58
     },
     {
       "title": "How to Build 24/7 AI Agent with Claude Code (Claude AI Agents Tutorial)",
       "source": "youtube/ai master",
       "url": "https://www.youtube.com/watch?v=f_n8uwLBtms",
-      "engagement": 847.0066666666667,
+      "engagement": 881.6666666666666,
       "score": 13.5
     },
     {
       "title": "Build a Local AI Agent in 10 Minutes using Python",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=ByWCsa8DbF8",
-      "engagement": 1488.0066666666667,
+      "engagement": 1490.34,
       "score": 13.1
     },
     {
       "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
-      "engagement": 7406.406666666667,
+      "engagement": 7414.053333333333,
       "score": 13.1
     },
     {
       "title": "Build a Python AI Agent in 10 Minutes",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=gaGaPpnexxA",
-      "engagement": 1084.1533333333334,
+      "engagement": 1084.36,
       "score": 13.1
     },
     {
       "title": "Python Cybersecurity Project: Build a User Authentication System.",
       "source": "youtube/labcyber",
       "url": "https://www.youtube.com/watch?v=79ZNd0mWons",
-      "engagement": 1.64,
+      "engagement": 1.6466666666666667,
       "score": 12.91
-    },
-    {
-      "title": "20 God-Tier Cybersecurity Projects That Will Get You Hired",
-      "source": "youtube/mad hat",
-      "url": "https://www.youtube.com/watch?v=mtVUHLUPzZI",
-      "engagement": 979.12,
-      "score": 12.9
     }
   ]
 }

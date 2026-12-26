@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-25T18:00:41.950606+00:00",
+  "analyzed_at": "2026-12-26T09:33:39.531011+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 233.1,
+  "avg_long_video_views": 233.5,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -23,14 +23,14 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 618,
+      "views": 619,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
     {
       "id": "2Y1-qxADHWQ",
       "title": "Build a Beautiful Flutter Login Screen 🔥 | Flutter Beginner Course Episode 3 🚀",
-      "views": 495,
+      "views": 500,
       "duration_sec": 695,
       "url": "https://www.youtube.com/watch?v=2Y1-qxADHWQ"
     },
@@ -89,10 +89,10 @@
     "system"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 304.8,
-    "5_to_15_min": 196.7,
-    "15_to_40_min": 161.3,
-    "over_40_min": 200.5
+    "under_5_min": 304.9,
+    "5_to_15_min": 197.3,
+    "15_to_40_min": 161.7,
+    "over_40_min": 201.0
   },
   "best_duration_bucket": "under_5_min",
   "content_pillars": [
