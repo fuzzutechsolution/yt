@@ -1,32 +1,32 @@
 {
-  "fetched_at": "2026-12-26T18:00:51.298285+00:00",
+  "fetched_at": "2026-12-26T19:05:29.133783+00:00",
   "top_topics": [
-    {
-      "title": "AI Automation Full Course 2027 [21 Hours] | n8n, Zapier, Copilot & Claude AI Agents | Simplilearn",
-      "source": "youtube/simplilearn",
-      "url": "https://www.youtube.com/watch?v=i6VpVo-IyGY",
-      "engagement": 16.9,
-      "score": 15.34
-    },
     {
       "title": "Top Five Cyber Security Python projects for Students and Beginners",
       "source": "youtube/w j pearce",
       "url": "https://www.youtube.com/watch?v=tbhYxd2sfAE",
-      "engagement": 261.68666666666667,
+      "engagement": 261.67333333333335,
       "score": 13.58
+    },
+    {
+      "title": "How to Build 24/7 AI Agent with Claude Code (Claude AI Agents Tutorial)",
+      "source": "youtube/ai master",
+      "url": "https://www.youtube.com/watch?v=f_n8uwLBtms",
+      "engagement": 908.8266666666667,
+      "score": 13.5
     },
     {
       "title": "Build a Local AI Agent in 10 Minutes using Python",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=ByWCsa8DbF8",
-      "engagement": 1492.24,
+      "engagement": 1492.44,
       "score": 13.1
     },
     {
       "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
-      "engagement": 7420.82,
+      "engagement": 7421.84,
       "score": 13.1
     },
     {
@@ -44,18 +44,18 @@
       "score": 12.91
     },
     {
+      "title": "20 God-Tier Cybersecurity Projects That Will Get You Hired",
+      "source": "youtube/mad hat",
+      "url": "https://www.youtube.com/watch?v=mtVUHLUPzZI",
+      "engagement": 981.36,
+      "score": 12.9
+    },
+    {
       "title": "Build Your First AI Agent in Python (Step by Step)",
       "source": "youtube/kevin stratvert",
       "url": "https://www.youtube.com/watch?v=YKPO2S6j7MM",
-      "engagement": 301.67333333333335,
+      "engagement": 301.76,
       "score": 12.61
-    },
-    {
-      "title": "5 Python Coding Skills That Get You Hired in 2026",
-      "source": "youtube/tech with tim",
-      "url": "https://www.youtube.com/watch?v=FGBUPD-SHMw",
-      "engagement": 355.3666666666667,
-      "score": 12.26
     }
   ]
 }
