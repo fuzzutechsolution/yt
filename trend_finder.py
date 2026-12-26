@@ -201,10 +201,38 @@ def _record_used_topic(title: str) -> None:
     path.write_text(json.dumps(used[-200:], indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _load_existing_channel_titles(channel_report: dict[str, Any] | None) -> list[str]:
+    """Pull FuzzuTech's existing uploaded titles so we NEVER duplicate a video already on the channel."""
+    titles: list[str] = []
+    if not channel_report:
+        return titles
+    for key in ("top_long_videos", "recent_shorts"):
+        for item in channel_report.get(key) or []:
+            t = str(item.get("title") or "").strip().lower()
+            if t:
+                titles.append(t)
+    return titles
+
+
+def _is_duplicate_topic(candidate: str, used_topics: set[str], existing_titles: list[str]) -> bool:
+    cand = candidate.strip().lower()
+    if cand in used_topics:
+        return True
+    # Check 4-word stem overlap against existing FuzzuTech videos & used topics
+    cand_words = [w for w in cand.replace("-", " ").split() if len(w) >= 3]
+    if len(cand_words) >= 3:
+        prefix = " ".join(cand_words[:4])
+        for old in list(used_topics) + existing_titles:
+            if prefix in old:
+                return True
+    return False
+
+
 def find_trending_topics(channel_report: dict[str, Any] | None = None, top_k: int = 10) -> list[dict[str, Any]]:
     """Fetch, score, and rank UNIQUE trending topics (never repeats previously used ideas!)."""
     winning_keywords = (channel_report or {}).get("winning_keywords", [])
     used_topics = _load_used_topics()
+    existing_titles = _load_existing_channel_titles(channel_report)
     raw = (
         _fetch_youtube_competitor_trends(per_query=8)
         + _fetch_devto_topics(limit=24)
@@ -216,7 +244,7 @@ def find_trending_topics(channel_report: dict[str, Any] | None = None, top_k: in
     for item in raw:
         title = item["title"]
         key = title.lower()
-        if not title or key in seen or key in used_topics:
+        if not title or key in seen or _is_duplicate_topic(title, used_topics, existing_titles):
             continue
         seen.add(key)
         score = _score_topic(title, item.get("engagement", 0.0), winning_keywords)
