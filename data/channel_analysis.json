@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-26T19:05:23.648466+00:00",
+  "analyzed_at": "2026-12-27T14:38:52.096135+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 225.7,
+  "avg_long_video_views": 190.5,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -14,35 +14,47 @@
       "url": "https://www.youtube.com/watch?v=5dayj_nJ5H8"
     },
     {
-      "id": "GfwGy3fDdsQ",
-      "title": "Build Flutter Login & Register App with MySQL + PHP | Complete Authentication System",
-      "views": 1100,
-      "duration_sec": 179,
-      "url": "https://www.youtube.com/watch?v=GfwGy3fDdsQ"
-    },
-    {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 624,
+      "views": 637,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
     {
       "id": "2Y1-qxADHWQ",
       "title": "Build a Beautiful Flutter Login Screen 🔥 | Flutter Beginner Course Episode 3 🚀",
-      "views": 500,
+      "views": 506,
       "duration_sec": 695,
       "url": "https://www.youtube.com/watch?v=2Y1-qxADHWQ"
     },
     {
       "id": "ul7aPro23KQ",
       "title": "Build Your First Flutter App in just 10 Minutes 🚀 | Beginner Friendly Flutter Tutorial #Flutter",
-      "views": 413,
+      "views": 414,
       "duration_sec": 860,
       "url": "https://www.youtube.com/watch?v=ul7aPro23KQ"
+    },
+    {
+      "id": "nZkL1_9Jk-M",
+      "title": "Build a Beautiful To-Do List App in Flutter 🚀 | CRUD & SharedPreferences | Tutorial #5",
+      "views": 375,
+      "duration_sec": 4646,
+      "url": "https://www.youtube.com/watch?v=nZkL1_9Jk-M"
     }
   ],
   "recent_shorts": [
+    {
+      "id": "IzzQIQE85ZY",
+      "title": "Python for Cybersecurity (Intermediate) Building your own! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/IzzQIQE85ZY"
+    },
+    {
+      "id": "1npwe4EZN4I",
+      "title": "Top Five Cyber Security Python projects for! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/1npwe4EZN4I"
+    },
     {
       "id": "dKj6m3vMA5U",
       "title": "How to Build AI Agents in Python - 3 Ways! Must Watch #Shorts #FuzzuTech",
@@ -60,41 +72,29 @@
       "title": "WhatsApp Hack? Stay Protected! 🔐 #CyberSecurity #Shorts",
       "views": 0,
       "url": "https://www.youtube.com/shorts/MKw-NGUIn98"
-    },
-    {
-      "id": "3grE9dMdYYc",
-      "title": "Your Password Is Safe? 🔐😱 #Python #CyberSecurity #Shorts",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/3grE9dMdYYc"
-    },
-    {
-      "id": "C3JUCeRXgQQ",
-      "title": "Quantum Computer kitna powerful hai? 🤯 #QuantumComputing #Shorts",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/C3JUCeRXgQQ"
     }
   ],
   "winning_keywords": [
-    "flutter",
     "python",
+    "flutter",
     "projects",
-    "login",
     "advanced",
     "get",
     "hired",
-    "register",
-    "mysql",
-    "php",
-    "authentication",
-    "system"
+    "gui",
+    "secure",
+    "project",
+    "encryption",
+    "password",
+    "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 284.1,
-    "5_to_15_min": 197.4,
-    "15_to_40_min": 163.7,
-    "over_40_min": 203.0
+    "under_5_min": 192.9,
+    "5_to_15_min": 198.7,
+    "15_to_40_min": 166.8,
+    "over_40_min": 205.5
   },
-  "best_duration_bucket": "under_5_min",
+  "best_duration_bucket": "over_40_min",
   "content_pillars": [
     "Python Cybersecurity & Utility Projects",
     "Flutter & Dart Mobile App Builds",
