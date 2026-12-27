@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-27T18:27:37.938426+00:00",
+  "analyzed_at": "2026-12-27T19:07:50.710441+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 190.5,
+  "avg_long_video_views": 190.6,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -23,7 +23,7 @@
     {
       "id": "2Y1-qxADHWQ",
       "title": "Build a Beautiful Flutter Login Screen 🔥 | Flutter Beginner Course Episode 3 🚀",
-      "views": 506,
+      "views": 507,
       "duration_sec": 695,
       "url": "https://www.youtube.com/watch?v=2Y1-qxADHWQ"
     },
@@ -89,8 +89,8 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 193.0,
-    "5_to_15_min": 198.7,
+    "under_5_min": 193.2,
+    "5_to_15_min": 198.8,
     "15_to_40_min": 166.7,
     "over_40_min": 205.5
   },
