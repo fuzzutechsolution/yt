@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-27T19:07:50.710441+00:00",
+  "analyzed_at": "2026-12-28T17:55:17.150506+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 190.6,
+  "avg_long_video_views": 189.2,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -16,7 +16,7 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 636,
+      "views": 637,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
@@ -30,19 +30,31 @@
     {
       "id": "ul7aPro23KQ",
       "title": "Build Your First Flutter App in just 10 Minutes 🚀 | Beginner Friendly Flutter Tutorial #Flutter",
-      "views": 414,
+      "views": 417,
       "duration_sec": 860,
       "url": "https://www.youtube.com/watch?v=ul7aPro23KQ"
     },
     {
       "id": "nZkL1_9Jk-M",
       "title": "Build a Beautiful To-Do List App in Flutter 🚀 | CRUD & SharedPreferences | Tutorial #5",
-      "views": 375,
+      "views": 378,
       "duration_sec": 4646,
       "url": "https://www.youtube.com/watch?v=nZkL1_9Jk-M"
     }
   ],
   "recent_shorts": [
+    {
+      "id": "RRUpSPDbZME",
+      "title": "20 God-Tier Cybersecurity Projects That Will Get! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/RRUpSPDbZME"
+    },
+    {
+      "id": "K6xOOw1QXTE",
+      "title": "CyberShield AI Pro 🚀 | Python Cybersecurity Project! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/K6xOOw1QXTE"
+    },
     {
       "id": "IzzQIQE85ZY",
       "title": "Python for Cybersecurity (Intermediate) Building your own! Must Watch #Shorts #FuzzuTech",
@@ -60,18 +72,6 @@
       "title": "How to Build AI Agents in Python - 3 Ways! Must Watch #Shorts #FuzzuTech",
       "views": 0,
       "url": "https://www.youtube.com/shorts/dKj6m3vMA5U"
-    },
-    {
-      "id": "mX1a0JnHtwY",
-      "title": "UPI QR Code ke andar kya likha hota hai? 👀🔥 #python #upi #coding #fuzzutech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/mX1a0JnHtwY"
-    },
-    {
-      "id": "MKw-NGUIn98",
-      "title": "WhatsApp Hack? Stay Protected! 🔐 #CyberSecurity #Shorts",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/MKw-NGUIn98"
     }
   ],
   "winning_keywords": [
@@ -82,17 +82,17 @@
     "get",
     "hired",
     "gui",
-    "secure",
     "project",
+    "secure",
     "encryption",
     "password",
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 193.2,
-    "5_to_15_min": 198.8,
-    "15_to_40_min": 166.7,
-    "over_40_min": 205.5
+    "under_5_min": 189.0,
+    "5_to_15_min": 199.3,
+    "15_to_40_min": 166.8,
+    "over_40_min": 207.0
   },
   "best_duration_bucket": "over_40_min",
   "content_pillars": [
