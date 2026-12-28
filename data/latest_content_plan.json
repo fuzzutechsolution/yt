@@ -1,19 +1,19 @@
 {
-  "created_at": "2026-12-28T17:55:25.409329+00:00",
-  "slug": "building-ai-agents-in-pure",
+  "created_at": "2026-12-28T23:20:06.434714+00:00",
+  "slug": "3-python-ai-projects-for",
   "source_topic": {
-    "title": "Building AI Agents in Pure Python - Beginner Course",
+    "title": "3 Python AI Projects for Beginners - Full Tutorial",
     "source": "youtube/tech with tim",
-    "url": "https://www.youtube.com/watch?v=c9AnqCeyxbI",
-    "engagement": 1972.5066666666667,
-    "score": 15.9
+    "url": "https://www.youtube.com/watch?v=XZdY15sHUa8",
+    "engagement": 1858.78,
+    "score": 13.3
   },
-  "format": "short",
+  "format": "long",
   "resolution": [
-    1080,
-    1920
+    1920,
+    1080
   ],
-  "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
+  "recommended_duration": "10-12 minutes structure (4K Watch-Hours Priority — counts toward 4,000 hrs!)",
   "planner_engine": "free_local_coding_engine",
   "bgm": {
     "mood": "Clean Modern Tech Lo-Fi / Coding Beat (No Copyright)",
@@ -28,19 +28,19 @@
     "id": "tech_focus"
   },
   "publish_schedule": {
-    "publish_ist": "2026-12-29 07:30 PM IST",
-    "publish_at_utc": "2026-12-29T14:00:00Z",
-    "reason": "Evening Peak (7:30 PM IST)"
+    "publish_ist": "2026-12-30 06:30 PM IST",
+    "publish_at_utc": "2026-12-30T13:00:00Z",
+    "reason": "Prime Coding Tutorial Slot (6:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Building AI Agents in Pure Python - Beginner Course\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: 3 Python AI Projects for Beginners - Full Tutorial\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Building AI Agents in Pure Python - Beginner Course! Must Watch #Shorts #FuzzuTech",
-  "thumbnail_headline": "CODE HACK 2026",
+  "video_title": "3 Python AI Projects for Beginners - Full Tutorial | Full Code | FuzzuTech",
+  "thumbnail_headline": "BUILD THIS NOW",
   "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Building AI Agents in Pure Python - Beginner Course! Must Watch #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Building AI Agents in Pure Python - Beginner Course\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "3 Python AI Projects for Beginners - Full Tutorial | Full Code | FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: 3 Python AI Projects for Beginners - Full Tutorial\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -61,48 +61,76 @@
   ],
   "scenes": [
     {
-      "badge": "HOOK",
-      "headline": "Ye Coding Trick Miss Mat Karo!",
+      "badge": "INTRO",
+      "headline": "3 Python AI Projects for Beginners - Full Tutorial",
       "filename": "main.py",
       "bullets": [
-        "Building AI Agents in Pure Python - Beginner Course",
-        "Code Blogger & GitHub par milega"
+        "Step-by-step Hinglish coding guide",
+        "Real runnable code on GitHub",
+        "Blog post with copy-paste guide"
       ],
       "code": "",
-      "narration": "Ruko! Building AI Agents in Pure Python - Beginner Course ke baare mein ye practical trick aapko zaroor pata honi chahiye, aur iska complete code description aur GitHub par bilkul free hai."
+      "narration": "Hello developers! Aaj ke FuzzuTech coding video mein hum step by step banayenge 3 Python AI Projects for Beginners - Full Tutorial. Video ke end mein aapko complete source code GitHub aur Blogger par mil jayega."
     },
     {
-      "badge": "CODE",
-      "headline": "Clean Core Logic Dekho",
-      "filename": "main.py",
-      "bullets": [
-        "Reusable modular logic",
-        "Zero paid API required"
-      ],
-      "code": "def analyze_input(value: str) -> dict:\n    hits = [p for p in patterns\n            if re.search(p, value)]\n    return {'risk': len(hits) * 35,\n            'status': 'REVIEW' if hits else 'SAFE'}",
-      "narration": "Dekho kitna clean code hai. Step one input lo, step two smart rules se analyze karo, aur step three crisp result return karo."
-    },
-    {
-      "badge": "OUTPUT",
-      "headline": "Live Terminal Result",
+      "badge": "SETUP",
+      "headline": "Step 1: Project Setup",
       "filename": "terminal",
       "bullets": [
-        "Fast local execution",
-        "Full tutorial on @fuzzutech"
+        "Clean project folder structure",
+        "100% Free tools — zero paid API",
+        "Ready for Windows & VS Code"
       ],
-      "code": "$ python main.py\n[SAFE]   score=0  -> flutter.dev/docs\n[REVIEW] score=70 -> free-gift-login...",
-      "narration": "Jaise hi script run hoti hai, turant accurate output mil jata hai. Poora project samajhne ke liye full video zaroor dekho!"
+      "code": "mkdir fuzzutech_project\ncd fuzzutech_project\npython main.py",
+      "narration": "Sabse pehle terminal open karo aur project folder ready karo. Is project mein hum koi paid API use nahi kar rahe, saare tools bilkul free hain."
     },
     {
-      "badge": "CTA",
-      "headline": "Code + Subscribe!",
-      "filename": "README.md",
+      "badge": "CORE CODE",
+      "headline": "Step 2: Write Core Logic",
+      "filename": "main.py",
       "bullets": [
-        "GitHub: fuzzutechsolution/yt",
-        "Follow @fuzzutech daily"
+        "Clean, readable, modular functions",
+        "Easy to customize & extend",
+        "Best practices for beginners"
+      ],
+      "code": "def analyze_input(value: str) -> dict:\n    hits = [p for p in patterns\n            if re.search(p, value)]\n    return {'risk': len(hits) * 35,\n            'status': 'REVIEW' if hits else 'SAFE'}",
+      "narration": "Ab main.py file mein core logic likhte hain. Humne code ko chhote modular functions mein rakha hai taaki debugging aur scaling bilkul easy rahe."
+    },
+    {
+      "badge": "LIVE OUTPUT",
+      "headline": "Step 3: Run & Verify Output",
+      "filename": "terminal",
+      "bullets": [
+        "Test with real sample inputs",
+        "Verify edge cases cleanly",
+        "Check logs & status output"
+      ],
+      "code": "$ python main.py\n[SAFE]   score=0  -> flutter.dev/docs\n[REVIEW] score=70 -> free-gift-login...",
+      "narration": "Ab terminal mein code run karke result check karte hain. Dekho har input par kitna crisp, clear aur instant output aa raha hai."
+    },
+    {
+      "badge": "PRO TIPS",
+      "headline": "Best Practices & Next Level",
+      "filename": "checklist.md",
+      "bullets": [
+        "Push clean code to GitHub",
+        "Document usage in README.md",
+        "Add End Screen & Playlist link"
       ],
       "code": "",
-      "narration": "Source code GitHub aur Blogger par daal diya hai. Video like karo aur daily smart coding videos ke liye FuzzuTech ko subscribe karo!"
+      "narration": "Pro tip yaad rakhna: har project ke baad code ko GitHub par push karo, README update karo, aur YouTube par related playlist zaroor link karo."
+    },
+    {
+      "badge": "OUTRO",
+      "headline": "Get Source Code & Subscribe!",
+      "filename": "github.com",
+      "bullets": [
+        "GitHub: fuzzutechsolution/yt",
+        "Full article on FuzzuTech Blogger",
+        "Comment your next coding project!"
+      ],
+      "code": "",
+      "narration": "Complete source code GitHub aur Blogger par publish kar diya hai, link description mein hai. Video pasand aayi toh like karo, next project comment mein batao, aur FuzzuTech ko subscribe zaroor karo!"
     }
   ]
 }

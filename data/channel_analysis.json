@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-28T17:55:17.150506+00:00",
+  "analyzed_at": "2026-12-28T23:20:00.140390+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 189.2,
+  "avg_long_video_views": 189.3,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -16,7 +16,7 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 637,
+      "views": 638,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
@@ -89,9 +89,9 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 189.0,
-    "5_to_15_min": 199.3,
-    "15_to_40_min": 166.8,
+    "under_5_min": 189.1,
+    "5_to_15_min": 199.4,
+    "15_to_40_min": 167.0,
     "over_40_min": 207.0
   },
   "best_duration_bucket": "over_40_min",
