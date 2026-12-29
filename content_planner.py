@@ -191,26 +191,64 @@ def _clean_json_block(text: str) -> str:
     return text.strip()
 
 
-def _plan_with_gemini(topic_title: str, fmt: str, duration_note: str, channel_report: dict[str, Any]) -> dict[str, Any] | None:
+def _plan_with_gemini(topic_title: str, fmt: str, duration_note: str, channel_report: dict[str, Any], code_filename: str) -> dict[str, Any] | None:
     if not config.GEMINI_API_KEY:
         return None
     try:
         from google import genai
 
         client = genai.Client(api_key=config.GEMINI_API_KEY)
+        scene_guide = (
+            "Generate EXACTLY 3 ultra-punchy scenes (25-32 seconds TOTAL for maximum Shorts retention!). "
+            "Scene 1 MUST have is_cover=true, a 2-3 word BIG shock-question/curiosity headline + 2-3 word sub_headline (like 'PASSWORD SAFE?' / 'CHECK IN 5 SEC'). "
+            "Scene 2 MUST show a REAL, topic-specific 4-6 line code snippet (never generic!). "
+            "Scene 3 is a fast CTA ('Comment CODE + Subscribe FuzzuTech!')."
+            if fmt == "short"
+            else "Generate 6 engaging coding tutorial scenes (Intro hook, Architecture/Concept, Setup, Core Code, Live Terminal Output, Outro + GitHub/Playlist CTA). Each coding scene must have real topic-specific code."
+        )
         prompt = f"""
-You are the strategist for YouTube channel "FuzzuTech" (@fuzzutech). Goal: reach 4,000 watch hours!
-Language: {config.CHANNEL_LANGUAGE} (natural Hinglish).
-Topic: "{topic_title}"
+You are a viral YouTube strategist for "FuzzuTech" (@fuzzutech) aiming for 10K+ Shorts views & 4,000 watch hours.
+Language: {config.CHANNEL_LANGUAGE} (natural Indian Hinglish — Hindi in Roman script + crisp English tech terms, conversational & energetic).
+Channel winners: "Your Password Is Safe?" (773 views), "UPI QR Code ke andar kya likha hota hai?" (425 views), "10 Python Projects" (1,500 views).
+
+Trending topic: "{topic_title}"
 Format: {fmt} ({duration_note})
-Return ONLY valid JSON with: video_title, thumbnail_headline, thumbnail_subtext, description, tags, hashtags, scenes (list of {{badge, headline, filename, bullets, code, narration}}).
+Project filename: {code_filename}
+
+{scene_guide}
+
+Return ONLY valid JSON (no markdown fences) with these exact keys:
+{{
+  "video_title": "Viral high-CTR title under 85 chars with 1-2 emojis{' and #Shorts #FuzzuTech' if fmt == 'short' else ''}",
+  "thumbnail_headline": "2-4 BIG PUNCHY WORDS (unique to this topic)",
+  "thumbnail_subtext": "3-5 word hook badge",
+  "description": "Engaging Hinglish SEO description with GitHub link {config.GITHUB_REPO_URL} and CTA to @fuzzutech",
+  "tags": ["10-12 lowercase SEO tags"],
+  "hashtags": ["#FuzzuTech", "#Python", "#Coding", "{'#Shorts' if fmt == 'short' else '#Programming'}"],
+  "project_code": "Complete clean runnable {code_filename} starter source code specifically for '{topic_title}' (25-60 lines, no markdown fences)",
+  "scenes": [
+    {{
+      "badge": "SHOCKING TRUTH / PRO SECRET / CODE / OUTPUT / CTA",
+      "headline": "Short punchy headline (max 5 words)",
+      "sub_headline": "Optional 2-4 words for Scene 1 cover only",
+      "filename": "{code_filename}",
+      "is_cover": false,
+      "bullets": ["Short unique point 1", "Short unique point 2"],
+      "code": "Optional 3-6 line REAL topic-specific code or empty string",
+      "narration": "Energetic Hinglish voiceover (14-24 words for Shorts, 20-30 words for Long). No emojis, no markdown."
+    }}
+  ]
+}}
 """
         resp = client.models.generate_content(model=config.GEMINI_MODEL, contents=prompt)
         parsed = json.loads(_clean_json_block(resp.text or ""))
         if parsed.get("scenes") and parsed.get("video_title"):
+            if fmt == "short" and parsed["scenes"]:
+                parsed["scenes"][0]["is_cover"] = True
+            print(f"[content_planner] Gemini ({config.GEMINI_MODEL}) generated viral unique plan!")
             return parsed
     except Exception as exc:
-        print(f"[content_planner] Gemini skipped (using FREE built-in engine): {exc}")
+        print(f"[content_planner] Gemini fallback to local unique engine: {exc}")
     return None
 
 
@@ -483,10 +521,13 @@ def create_content_plan(
     publish_window = _compute_viral_publish_time(fmt)
     code_filename, project_code = _build_runnable_project_code(topic_title)
 
-    plan_body = _plan_with_gemini(topic_title, fmt, duration_note, channel_report or {})
-    planner_engine = "gemini_free" if plan_body else "free_local_coding_engine"
+    plan_body = _plan_with_gemini(topic_title, fmt, duration_note, channel_report or {}, code_filename)
+    planner_engine = f"gemini:{config.GEMINI_MODEL}" if plan_body else "free_local_unique_engine"
     if not plan_body:
         plan_body = _plan_locally(topic_title, fmt, code_filename, project_code)
+    else:
+        if plan_body.get("project_code"):
+            project_code = str(plan_body.pop("project_code"))
 
     plan = {
         "created_at": datetime.now(timezone.utc).isoformat(),

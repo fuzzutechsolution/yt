@@ -93,6 +93,8 @@ jobs:
           BLOGGER_BLOG_ID: "5868977856831527686"
           GITHUB_REPO_URL: "https://github.com/fuzzutechsolution/yt"
           UPLOAD_PRIVACY_STATUS: "private"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
         run: |
           TOPIC_ARG=""
           if [ -n "${{ github.event.inputs.topic }}" ]; then

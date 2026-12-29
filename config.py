@@ -34,7 +34,7 @@ IG_ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN", "").strip()
 
 # Optional API keys & Google OAuth credentials (no paid key required!)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 YOUTUBE_CLIENT_SECRETS = BASE_DIR / os.getenv("YOUTUBE_CLIENT_SECRETS", "client_secrets.json")
 YOUTUBE_TOKEN_FILE = BASE_DIR / os.getenv("YOUTUBE_TOKEN_FILE", "youtube_token.json")
 BLOGGER_TOKEN_FILE = BASE_DIR / os.getenv("BLOGGER_TOKEN_FILE", "blogger_token.json")
