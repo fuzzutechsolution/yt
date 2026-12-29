@@ -1,54 +1,54 @@
 {
-  "fetched_at": "2026-12-29T15:50:58.088439+00:00",
+  "fetched_at": "2026-12-29T20:45:24.750892+00:00",
   "top_topics": [
-    {
-      "title": "Python project #1 Network Scanner for cybersecurity #networking #cybersecurity #python",
-      "source": "youtube/synerdyn",
-      "url": "https://www.youtube.com/watch?v=wCS59Jpc1iQ",
-      "engagement": 38.29333333333334,
-      "score": 14.12
-    },
-    {
-      "title": "How to use Playwright MCP with AI Agents - CoPilot. Planner - Generator - Healer",
-      "source": "youtube/naveen automationlabs",
-      "url": "https://www.youtube.com/watch?v=ld9gB348SEM",
-      "engagement": 606.62,
-      "score": 13.6
-    },
     {
       "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
-      "engagement": 7461.193333333334,
+      "engagement": 7465.546666666667,
       "score": 13.1
     },
     {
-      "title": "Python Cybersecurity for Beginners: Firewall Part 1 - Simulation",
-      "source": "youtube/aionsec",
-      "url": "https://www.youtube.com/watch?v=UfyF6CvL4Ts",
-      "engagement": 736.8466666666667,
+      "title": "Build a Python AI Agent in 10 Minutes",
+      "source": "youtube/tech with tim",
+      "url": "https://www.youtube.com/watch?v=gaGaPpnexxA",
+      "engagement": 1085.2066666666667,
+      "score": 13.1
+    },
+    {
+      "title": "Easy Python Projects to Start Your Cybersecurity Journey Today",
+      "source": "youtube/cyber suvi",
+      "url": "https://www.youtube.com/watch?v=CIZ3_S62kn8",
+      "engagement": 0.5533333333333333,
       "score": 12.9
     },
     {
       "title": "Build Your First AI Agent in Python (Step by Step)",
       "source": "youtube/kevin stratvert",
       "url": "https://www.youtube.com/watch?v=YKPO2S6j7MM",
-      "engagement": 304.79333333333335,
+      "engagement": 304.96666666666664,
       "score": 12.64
     },
     {
       "title": "5 Python Coding Skills That Get You Hired in 2026",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=FGBUPD-SHMw",
-      "engagement": 355.93333333333334,
+      "engagement": 356.02,
       "score": 12.27
     },
     {
       "title": "Flutter Tutorial for Beginners: Build App with AI (2026)",
       "source": "youtube/mikey no code",
       "url": "https://www.youtube.com/watch?v=VpWflY63-b8",
-      "engagement": 662.6066666666667,
+      "engagement": 662.8933333333333,
       "score": 12.2
+    },
+    {
+      "title": "Python for Cybersecurity Project Series Recap",
+      "source": "youtube/grant collins",
+      "url": "https://www.youtube.com/watch?v=JTnrBI9E4Vs",
+      "engagement": 64.00666666666666,
+      "score": 11.93
     },
     {
       "title": "Python Cybersecurity Project: Build a User Authentication System.",

@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-29T15:50:53.409448+00:00",
+  "analyzed_at": "2026-12-29T20:45:18.933645+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 189.9,
+  "avg_long_video_views": 190.2,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -16,7 +16,7 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 645,
+      "views": 648,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
@@ -30,14 +30,14 @@
     {
       "id": "ul7aPro23KQ",
       "title": "Build Your First Flutter App in just 10 Minutes 🚀 | Beginner Friendly Flutter Tutorial #Flutter",
-      "views": 419,
+      "views": 420,
       "duration_sec": 860,
       "url": "https://www.youtube.com/watch?v=ul7aPro23KQ"
     },
     {
       "id": "nZkL1_9Jk-M",
       "title": "Build a Beautiful To-Do List App in Flutter 🚀 | CRUD & SharedPreferences | Tutorial #5",
-      "views": 381,
+      "views": 382,
       "duration_sec": 4646,
       "url": "https://www.youtube.com/watch?v=nZkL1_9Jk-M"
     }
@@ -89,10 +89,10 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 189.4,
-    "5_to_15_min": 199.8,
-    "15_to_40_min": 168.2,
-    "over_40_min": 208.5
+    "under_5_min": 189.7,
+    "5_to_15_min": 199.9,
+    "15_to_40_min": 168.7,
+    "over_40_min": 209.0
   },
   "best_duration_bucket": "over_40_min",
   "content_pillars": [
