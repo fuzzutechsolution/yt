@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-28T23:57:46.813694+00:00",
-  "slug": "build-a-local-ai-agent",
+  "created_at": "2026-12-29T15:50:58.088866+00:00",
+  "slug": "python-project-1-network-scanner",
   "source_topic": {
-    "title": "Build a Local AI Agent in 10 Minutes using Python",
-    "source": "youtube/tech with tim",
-    "url": "https://www.youtube.com/watch?v=ByWCsa8DbF8",
-    "engagement": 1501.8733333333332,
-    "score": 13.1
+    "title": "Python project #1 Network Scanner for cybersecurity #networking #cybersecurity #python",
+    "source": "youtube/synerdyn",
+    "url": "https://www.youtube.com/watch?v=wCS59Jpc1iQ",
+    "engagement": 38.29333333333334,
+    "score": 14.12
   },
   "format": "short",
   "resolution": [
@@ -14,33 +14,33 @@
     1920
   ],
   "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
-  "planner_engine": "free_local_coding_engine",
+  "planner_engine": "free_local_unique_engine",
   "bgm": {
-    "mood": "Clean Modern Tech Lo-Fi / Coding Beat (No Copyright)",
-    "suggested_search": "YouTube Audio Library: Ambient Coding Lo-Fi 90 BPM",
-    "base_freq": 130.81,
+    "mood": "Suspenseful Security Minimal Pulse (No Copyright)",
+    "suggested_search": "YouTube Audio Library: Dark Digital Tension 100 BPM",
+    "base_freq": 98.0,
     "chord_freqs": [
-      130.81,
-      196.0,
-      261.63
+      98.0,
+      146.83,
+      196.0
     ],
-    "pulse_hz": 1.25,
-    "id": "tech_focus"
+    "pulse_hz": 1.75,
+    "id": "alert_minimal"
   },
   "publish_schedule": {
-    "publish_ist": "2026-12-29 07:30 PM IST",
-    "publish_at_utc": "2026-12-29T14:00:00Z",
+    "publish_ist": "2026-12-30 07:30 PM IST",
+    "publish_at_utc": "2026-12-30T14:00:00Z",
     "reason": "Evening Peak (7:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Build a Local AI Agent in 10 Minutes using Python\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Python project #1 Network Scanner for cybersecurity #networking #cybersecurity #python\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Build a Local AI Agent in 10 Minutes using Python! Must Watch #Shorts #FuzzuTech",
-  "thumbnail_headline": "CODE HACK 2026",
-  "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
+  "video_title": "Python project #1 Network Scanner for cybersecurity 😱 Cyber Alert! #Python #Shorts",
+  "thumbnail_headline": "CYBER ALERT!",
+  "thumbnail_subtext": "HIDDEN RISK?",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Build a Local AI Agent in 10 Minutes using Python! Must Watch #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Build a Local AI Agent in 10 Minutes using Python\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "Python project #1 Network Scanner for cybersecurity 😱 Cyber Alert! #Python #Shorts\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Python project #1 Network Scanner for cybersecurity #networking #cybersecurity #python\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -51,7 +51,9 @@
     "github project",
     "learn coding",
     "software developer india",
-    "programming tutorial"
+    "programming tutorial",
+    "ethical hacking",
+    "cyber safety"
   ],
   "hashtags": [
     "#FuzzuTech",
@@ -61,48 +63,39 @@
   ],
   "scenes": [
     {
-      "badge": "HOOK",
-      "headline": "Ye Coding Trick Miss Mat Karo!",
+      "badge": "MUST KNOW",
+      "headline": "CYBER ALERT!",
+      "sub_headline": "HIDDEN RISK?",
       "filename": "main.py",
+      "is_cover": true,
       "bullets": [
-        "Build a Local AI Agent in 10 Minutes using Python",
-        "Code Blogger & GitHub par milega"
+        "Python project #1 Network Scanner for cybe",
+        "Full Free Code on GitHub"
       ],
       "code": "",
-      "narration": "Ruko! Build a Local AI Agent in 10 Minutes using Python ke baare mein ye practical trick aapko zaroor pata honi chahiye, aur iska complete code description aur GitHub par bilkul free hai."
+      "narration": "Hackers aur pro developers Python project #1 Network Scanner for cybersecurity kaise use karte hain? Dekho!"
     },
     {
-      "badge": "CODE",
-      "headline": "Clean Core Logic Dekho",
+      "badge": "EXPLAINED",
+      "headline": "HIDDEN RISK?",
       "filename": "main.py",
       "bullets": [
-        "Reusable modular logic",
-        "Zero paid API required"
+        "Asli concept in 10 sec",
+        "Topic: Python project #1 Network Sc"
       ],
-      "code": "def analyze_input(value: str) -> dict:\n    hits = [p for p in patterns\n            if re.search(p, value)]\n    return {'risk': len(hits) * 35,\n            'status': 'REVIEW' if hits else 'SAFE'}",
-      "narration": "Dekho kitna clean code hai. Step one input lo, step two smart rules se analyze karo, aur step three crisp result return karo."
+      "code": "import socket\nfor port in (21, 22, 80, 443, 3389):\n    s = socket.socket(); s.settimeout(0.4)\n    if s.connect_ex(('127.0.0.1', port)) == 0:\n        print('OPEN PORT:', port)",
+      "narration": "Aapke laptop par open ports hackers ke liye khule darwaze jaise hote hain. Python ke sirf paanch lines se scan kar sakte ho."
     },
     {
-      "badge": "OUTPUT",
-      "headline": "Live Terminal Result",
-      "filename": "terminal",
-      "bullets": [
-        "Fast local execution",
-        "Full tutorial on @fuzzutech"
-      ],
-      "code": "$ python main.py\n[SAFE]   score=0  -> flutter.dev/docs\n[REVIEW] score=70 -> free-gift-login...",
-      "narration": "Jaise hi script run hoti hai, turant accurate output mil jata hai. Poora project samajhne ke liye full video zaroor dekho!"
-    },
-    {
-      "badge": "CTA",
-      "headline": "Code + Subscribe!",
-      "filename": "README.md",
+      "badge": "NEXT STEP",
+      "headline": "Code Chahiye?",
+      "filename": "github.com",
       "bullets": [
         "GitHub: fuzzutechsolution/yt",
-        "Follow @fuzzutech daily"
+        "Comment 'CODE' below!"
       ],
       "code": "",
-      "narration": "Source code GitHub aur Blogger par daal diya hai. Video like karo aur daily smart coding videos ke liye FuzzuTech ko subscribe karo!"
+      "narration": "Full free code GitHub par hai — comment CODE aur subscribe FuzzuTech!"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-28T23:57:41.609020+00:00",
+  "analyzed_at": "2026-12-29T15:50:53.409448+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 189.3,
+  "avg_long_video_views": 189.9,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -16,33 +16,45 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 638,
+      "views": 645,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
     {
       "id": "2Y1-qxADHWQ",
       "title": "Build a Beautiful Flutter Login Screen 🔥 | Flutter Beginner Course Episode 3 🚀",
-      "views": 507,
+      "views": 509,
       "duration_sec": 695,
       "url": "https://www.youtube.com/watch?v=2Y1-qxADHWQ"
     },
     {
       "id": "ul7aPro23KQ",
       "title": "Build Your First Flutter App in just 10 Minutes 🚀 | Beginner Friendly Flutter Tutorial #Flutter",
-      "views": 417,
+      "views": 419,
       "duration_sec": 860,
       "url": "https://www.youtube.com/watch?v=ul7aPro23KQ"
     },
     {
       "id": "nZkL1_9Jk-M",
       "title": "Build a Beautiful To-Do List App in Flutter 🚀 | CRUD & SharedPreferences | Tutorial #5",
-      "views": 378,
+      "views": 381,
       "duration_sec": 4646,
       "url": "https://www.youtube.com/watch?v=nZkL1_9Jk-M"
     }
   ],
   "recent_shorts": [
+    {
+      "id": "JtrKPqO0k9k",
+      "title": "Building AI Agents in Pure Python - Beginner Course! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/JtrKPqO0k9k"
+    },
+    {
+      "id": "dnWWVrIYGLE",
+      "title": "Build a Local AI Agent in 10 Minutes using Python! Must Watch #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/dnWWVrIYGLE"
+    },
     {
       "id": "RRUpSPDbZME",
       "title": "20 God-Tier Cybersecurity Projects That Will Get! Must Watch #Shorts #FuzzuTech",
@@ -60,18 +72,6 @@
       "title": "Python for Cybersecurity (Intermediate) Building your own! Must Watch #Shorts #FuzzuTech",
       "views": 0,
       "url": "https://www.youtube.com/shorts/IzzQIQE85ZY"
-    },
-    {
-      "id": "1npwe4EZN4I",
-      "title": "Top Five Cyber Security Python projects for! Must Watch #Shorts #FuzzuTech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/1npwe4EZN4I"
-    },
-    {
-      "id": "dKj6m3vMA5U",
-      "title": "How to Build AI Agents in Python - 3 Ways! Must Watch #Shorts #FuzzuTech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/dKj6m3vMA5U"
     }
   ],
   "winning_keywords": [
@@ -89,10 +89,10 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 189.1,
-    "5_to_15_min": 199.4,
-    "15_to_40_min": 167.0,
-    "over_40_min": 207.0
+    "under_5_min": 189.4,
+    "5_to_15_min": 199.8,
+    "15_to_40_min": 168.2,
+    "over_40_min": 208.5
   },
   "best_duration_bucket": "over_40_min",
   "content_pillars": [
