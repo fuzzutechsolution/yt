@@ -1,19 +1,19 @@
 {
-  "created_at": "2026-12-29T20:45:24.751149+00:00",
-  "slug": "build-an-ai-agent-from",
+  "created_at": "2026-12-29T21:31:59.904648+00:00",
+  "slug": "build-a-python-ai-agent",
   "source_topic": {
-    "title": "Build an AI Agent From Scratch in Python - Tutorial for Beginners",
+    "title": "Build a Python AI Agent in 10 Minutes",
     "source": "youtube/tech with tim",
-    "url": "https://www.youtube.com/watch?v=bTMPwUgLZf0",
-    "engagement": 7465.546666666667,
+    "url": "https://www.youtube.com/watch?v=gaGaPpnexxA",
+    "engagement": 1085.22,
     "score": 13.1
   },
-  "format": "long",
+  "format": "short",
   "resolution": [
-    1920,
-    1080
+    1080,
+    1920
   ],
-  "recommended_duration": "10-12 minutes structure (4K Watch-Hours Priority — counts toward 4,000 hrs!)",
+  "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
   "planner_engine": "free_local_unique_engine",
   "bgm": {
     "mood": "Clean Modern Tech Lo-Fi / Coding Beat (No Copyright)",
@@ -28,19 +28,19 @@
     "id": "tech_focus"
   },
   "publish_schedule": {
-    "publish_ist": "2026-12-31 06:30 PM IST",
-    "publish_at_utc": "2026-12-31T13:00:00Z",
-    "reason": "Prime Coding Tutorial Slot (6:30 PM IST)"
+    "publish_ist": "2026-12-30 07:30 PM IST",
+    "publish_at_utc": "2026-12-30T14:00:00Z",
+    "reason": "Evening Peak (7:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Build an AI Agent From Scratch in Python - Tutorial for Beginners\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Build a Python AI Agent in 10 Minutes\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Build an AI Agent From Scratch in | Complete Coding Project & Source Code | FuzzuTech",
-  "thumbnail_headline": "BUILD THIS NOW",
-  "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
+  "video_title": "99% Devs Miss This: Build a Python AI Agent in 10 Minutes 🔥 #Shorts #Coding",
+  "thumbnail_headline": "AI AGENT",
+  "thumbnail_subtext": "KHUD KAAM KAREGA?",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Build an AI Agent From Scratch in | Complete Coding Project & Source Code | FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Build an AI Agent From Scratch in Python - Tutorial for Beginners\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "99% Devs Miss This: Build a Python AI Agent in 10 Minutes 🔥 #Shorts #Coding\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Build a Python AI Agent in 10 Minutes\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -61,76 +61,39 @@
   ],
   "scenes": [
     {
-      "badge": "INTRO",
-      "headline": "Build an AI Agent From Scratch in",
+      "badge": "DEVELOPER ALERT",
+      "headline": "AI AGENT",
+      "sub_headline": "KHUD KAAM KAREGA?",
       "filename": "main.py",
+      "is_cover": true,
       "bullets": [
-        "Step-by-step Hinglish coding guide",
-        "Real runnable code on GitHub",
-        "Blog post with copy-paste guide"
+        "Build a Python AI Agent in 10 Minutes",
+        "Full Free Code on GitHub"
       ],
       "code": "",
-      "narration": "Hello developers! Aaj ke FuzzuTech coding video mein hum step by step banayenge Build an AI Agent From Scratch in. Video ke end mein aapko complete source code GitHub aur Blogger par mil jayega."
+      "narration": "Hackers aur pro developers Build a Python AI Agent in 10 Minutes kaise use karte hain? Dekho!"
     },
     {
-      "badge": "SETUP",
-      "headline": "Step 1: Project Setup",
-      "filename": "terminal",
-      "bullets": [
-        "Clean project folder structure",
-        "100% Free tools — zero paid API",
-        "Ready for Windows & VS Code"
-      ],
-      "code": "mkdir fuzzutech_project\ncd fuzzutech_project\npython main.py",
-      "narration": "Sabse pehle terminal open karo aur project folder ready karo. Is project mein hum koi paid API use nahi kar rahe, saare tools bilkul free hain."
-    },
-    {
-      "badge": "CORE CODE",
-      "headline": "Step 2: Write Core Logic",
+      "badge": "EXPLAINED",
+      "headline": "KHUD KAAM KAREGA?",
       "filename": "main.py",
       "bullets": [
-        "Clean, readable, modular functions",
-        "Easy to customize & extend",
-        "Best practices for beginners"
+        "Asli concept in 10 sec",
+        "Topic: Build a Python AI Agent in 1"
       ],
-      "code": "def analyze_input(value: str) -> dict:\n    hits = [p for p in patterns\n            if re.search(p, value)]\n    return {'risk': len(hits) * 35,\n            'status': 'REVIEW' if hits else 'SAFE'}",
-      "narration": "Ab main.py file mein core logic likhte hain. Humne code ko chhote modular functions mein rakha hai taaki debugging aur scaling bilkul easy rahe."
+      "code": "def agent_loop(goal, tools):\n    step = plan_next(goal)\n    result = tools[step.name](**step.args)\n    return verify(goal, result)",
+      "narration": "Normal chatbot sirf jawab deta hai, lekin AI agent khud plan banata hai, tools chalata hai, aur kaam verify karke complete karta hai."
     },
     {
-      "badge": "LIVE OUTPUT",
-      "headline": "Step 3: Run & Verify Output",
-      "filename": "terminal",
-      "bullets": [
-        "Test with real sample inputs",
-        "Verify edge cases cleanly",
-        "Check logs & status output"
-      ],
-      "code": "$ python main.py\n[SAFE]   score=0  -> flutter.dev/docs\n[REVIEW] score=70 -> free-gift-login...",
-      "narration": "Ab terminal mein code run karke result check karte hain. Dekho har input par kitna crisp, clear aur instant output aa raha hai."
-    },
-    {
-      "badge": "PRO TIPS",
-      "headline": "Best Practices & Next Level",
-      "filename": "checklist.md",
-      "bullets": [
-        "Push clean code to GitHub",
-        "Document usage in README.md",
-        "Add End Screen & Playlist link"
-      ],
-      "code": "",
-      "narration": "Pro tip yaad rakhna: har project ke baad code ko GitHub par push karo, README update karo, aur YouTube par related playlist zaroor link karo."
-    },
-    {
-      "badge": "OUTRO",
-      "headline": "Get Source Code & Subscribe!",
+      "badge": "NEXT STEP",
+      "headline": "Code Chahiye?",
       "filename": "github.com",
       "bullets": [
         "GitHub: fuzzutechsolution/yt",
-        "Full article on FuzzuTech Blogger",
-        "Comment your next coding project!"
+        "Comment 'CODE' below!"
       ],
       "code": "",
-      "narration": "Complete source code GitHub aur Blogger par publish kar diya hai, link description mein hai. Video pasand aayi toh like karo, next project comment mein batao, aur FuzzuTech ko subscribe zaroor karo!"
+      "narration": "Save kar lo is Short ko — next part miss mat karna, subscribe FuzzuTech!"
     }
   ]
 }
