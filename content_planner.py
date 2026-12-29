@@ -214,6 +214,104 @@ Return ONLY valid JSON with: video_title, thumbnail_headline, thumbnail_subtext,
     return None
 
 
+import hashlib
+
+
+def _build_unique_short_script(topic_title: str, short_topic: str, code_filename: str) -> dict[str, Any]:
+    """Generate a TRULY UNIQUE, curiosity-driven Hinglish Short (zero repetitive templates!)."""
+    digest = int(hashlib.md5(topic_title.lower().encode("utf-8")).hexdigest()[:8], 16)
+    lower = topic_title.lower()
+
+    # Topic-specific cover headline (3-4 BIG words shown in Shorts grid!)
+    if "password" in lower or "login" in lower:
+        cover_top, cover_bot = "PASSWORD SAFE?", "CHECK IN 5 SEC"
+        code = "import math, re\npwd = input('Password: ')\npool = 94 if re.search(r'[\\W_]', pwd) else 62\nbits = len(pwd) * math.log2(pool)\nprint('CRACKED!' if bits < 50 else 'STRONG!')"
+        narration_mid = "Entropy calculate karo: agar password fifty bits se kam hai toh brute force se kuch hi seconds mein toot sakta hai."
+    elif "qr" in lower or "upi" in lower:
+        cover_top, cover_bot = "QR KE ANDAR", "KYA CHHUPA HAI?"
+        code = "from urllib.parse import parse_qs, urlparse\nupi = 'upi://pay?pa=shop@okaxis&am=500'\nprint(parse_qs(urlparse(upi).query))"
+        narration_mid = "Har UPI QR ke andar ek normal URL string chhupi hoti hai jismein payee ID, amount aur merchant code likha hota hai."
+    elif "phish" in lower or "fake" in lower or "scam" in lower or "url" in lower or "link" in lower:
+        cover_top, cover_bot = "FAKE LINK?", "PAKDO INSTANTLY!"
+        code = "import tldextract\next = tldextract.extract('login.paytm.evil.xyz')\nprint('REAL DOMAIN:', f'{ext.domain}.{ext.suffix}')"
+        narration_mid = "Hackers asli domain ko subdomain mein chhupa dete hain. Real domain hamesha dot se pehle last two words hote hain."
+    elif "cyber" in lower or "hack" in lower or "security" in lower:
+        cover_top, cover_bot = "CYBER ALERT!", "HIDDEN RISK?"
+        code = "import socket\nfor port in (21, 22, 80, 443, 3389):\n    s = socket.socket(); s.settimeout(0.4)\n    if s.connect_ex(('127.0.0.1', port)) == 0:\n        print('OPEN PORT:', port)"
+        narration_mid = "Aapke laptop par open ports hackers ke liye khule darwaze jaise hote hain. Python ke sirf paanch lines se scan kar sakte ho."
+    elif "flutter" in lower or "dart" in lower or "app" in lower:
+        cover_top, cover_bot = "FLUTTER TRICK", "10X FASTER UI!"
+        code = "class SmartBtn extends StatelessWidget {\n  const SmartBtn({super.key, required this.label});\n  final String label;\n  @override\n  Widget build(ctx) => FilledButton(\n    onPressed: () {}, child: Text(label));\n}"
+        narration_mid = "Repeated widgets ko reusable StatelessWidget mein nikaal do — code half ho jayega aur Flutter rebuilds super fast honge."
+    elif "agent" in lower or "ai" in lower or "llm" in lower or "bot" in lower:
+        cover_top, cover_bot = "AI AGENT", "KHUD KAAM KAREGA?"
+        code = "def agent_loop(goal, tools):\n    step = plan_next(goal)\n    result = tools[step.name](**step.args)\n    return verify(goal, result)"
+        narration_mid = "Normal chatbot sirf jawab deta hai, lekin AI agent khud plan banata hai, tools chalata hai, aur kaam verify karke complete karta hai."
+    elif "dsa" in lower or "algo" in lower or "sort" in lower:
+        cover_top, cover_bot = "BIG-O TRAP!", "CODE SLOW KYUN?"
+        code = "# O(n^2) slow vs O(n) fast\nseen = set()\nfor x in nums:\n    if x in seen: return True\n    seen.add(x)"
+        narration_mid = "Nested loop lagane par code ten thousand times slow ho sakta hai. Ek simple Python set se wahi kaam O of n mein hota hai."
+    else:
+        words = [w.upper() for w in short_topic.replace(":", "").split() if len(w) >= 2]
+        cover_top = " ".join(words[:2]) or "PYTHON SECRET"
+        cover_bot = " ".join(words[2:4]) or "NOBODY TELLS!"
+        code = f"# {short_topic[:32]}\nimport time\nt0 = time.perf_counter()\nrun_project()\nprint(f'Done in {{time.perf_counter()-t0:.2f}}s')"
+        narration_mid = f"{short_topic} mein sabse bada game-changer hota hai sahi architecture choose karna aur unnecessary manual steps automate karna."
+
+    hooks = [
+        f"Ruko! {short_topic} ke baare mein ye shocking truth 99% log nahi jante!",
+        f"Kya aap bhi {short_topic} galat tareeke se kar rahe ho? Ye dekho!",
+        f"Sirf 30 seconds mein samjho {short_topic} ka real secret!",
+        f"Hackers aur pro developers {short_topic} kaise use karte hain? Dekho!",
+    ]
+    ctas = [
+        "Full free code GitHub par hai — comment CODE aur subscribe FuzzuTech!",
+        "Aise hi daily real coding hacks ke liye abhi FuzzuTech subscribe karo!",
+        "Save kar lo is Short ko — next part miss mat karna, subscribe FuzzuTech!",
+    ]
+    hook_line = hooks[digest % len(hooks)]
+    cta_line = ctas[(digest // 3) % len(ctas)]
+    badge_options = ["SHOCKING TRUTH", "PRO SECRET", "MUST KNOW", "DEVELOPER ALERT", "QUICK HACK"]
+    top_badge = badge_options[digest % len(badge_options)]
+
+    scenes = [
+        {
+            "badge": top_badge,
+            "headline": cover_top,
+            "sub_headline": cover_bot,
+            "filename": code_filename,
+            "is_cover": True,
+            "bullets": [short_topic[:42], "Full Free Code on GitHub"],
+            "code": "",
+            "narration": hook_line,
+        },
+        {
+            "badge": "EXPLAINED",
+            "headline": cover_bot,
+            "filename": code_filename,
+            "bullets": ["Asli concept in 10 sec", f"Topic: {short_topic[:28]}"],
+            "code": code,
+            "narration": narration_mid,
+        },
+        {
+            "badge": "NEXT STEP",
+            "headline": "Code Chahiye?",
+            "filename": "github.com",
+            "bullets": ["GitHub: fuzzutechsolution/yt", "Comment 'CODE' below!"],
+            "code": "",
+            "narration": cta_line,
+        },
+    ]
+
+    title_styles = [
+        f"{cover_top.title()} {cover_bot.title()} | {short_topic[:42]} #Shorts #FuzzuTech",
+        f"{short_topic[:55]} 😱 {cover_top.title()} #Python #Shorts",
+        f"99% Devs Miss This: {short_topic[:45]} 🔥 #Shorts #Coding",
+    ]
+    title = title_styles[digest % len(title_styles)][:95]
+    return {"title": title, "cover_top": cover_top, "cover_bot": cover_bot, "scenes": scenes}
+
+
 def _plan_locally(topic_title: str, fmt: str, code_filename: str, project_code: str) -> dict[str, Any]:
     short_topic = topic_title.split(":")[0].strip()
     if len(short_topic) > 54:
@@ -249,44 +347,14 @@ def _plan_locally(topic_title: str, fmt: str, code_filename: str, project_code: 
     )
 
     if fmt == "short":
-        title = f"{short_topic}! Must Watch #Shorts #FuzzuTech"
-        if len(title) > 95:
-            title = f"{short_topic[:55]} #Shorts #FuzzuTech"
-        scenes = [
-            {
-                "badge": "HOOK",
-                "headline": "Ye Coding Trick Miss Mat Karo!",
-                "filename": code_filename,
-                "bullets": [short_topic, "Code Blogger & GitHub par milega"],
-                "code": "",
-                "narration": f"Ruko! {short_topic} ke baare mein ye practical trick aapko zaroor pata honi chahiye, aur iska complete code description aur GitHub par bilkul free hai.",
-            },
-            {
-                "badge": "CODE",
-                "headline": "Clean Core Logic Dekho",
-                "filename": code_filename,
-                "bullets": ["Reusable modular logic", "Zero paid API required"],
-                "code": snippet_core,
-                "narration": "Dekho kitna clean code hai. Step one input lo, step two smart rules se analyze karo, aur step three crisp result return karo.",
-            },
-            {
-                "badge": "OUTPUT",
-                "headline": "Live Terminal Result",
-                "filename": "terminal",
-                "bullets": ["Fast local execution", "Full tutorial on @fuzzutech"],
-                "code": snippet_run,
-                "narration": "Jaise hi script run hoti hai, turant accurate output mil jata hai. Poora project samajhne ke liye full video zaroor dekho!",
-            },
-            {
-                "badge": "CTA",
-                "headline": "Code + Subscribe!",
-                "filename": "README.md",
-                "bullets": ["GitHub: fuzzutechsolution/yt", "Follow @fuzzutech daily"],
-                "code": "",
-                "narration": "Source code GitHub aur Blogger par daal diya hai. Video like karo aur daily smart coding videos ke liye FuzzuTech ko subscribe karo!",
-            },
-        ]
+        uniq = _build_unique_short_script(topic_title, short_topic, code_filename)
+        title = uniq["title"]
+        scenes = uniq["scenes"]
+        thumb_h = uniq["cover_top"]
+        thumb_s = uniq["cover_bot"]
     else:
+        thumb_h = "BUILD THIS NOW"
+        thumb_s = "FREE CODE • GITHUB • FUZZUTECH"
         title = f"{short_topic} | Complete Coding Project & Source Code | FuzzuTech"
         if len(title) > 95:
             title = f"{short_topic[:52]} | Full Code | FuzzuTech"
@@ -394,8 +462,8 @@ def _plan_locally(topic_title: str, fmt: str, code_filename: str, project_code: 
 
     return {
         "video_title": title,
-        "thumbnail_headline": "BUILD THIS NOW" if fmt == "long" else "CODE HACK 2026",
-        "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
+        "thumbnail_headline": thumb_h,
+        "thumbnail_subtext": thumb_s,
         "playlist_suggestion": playlist,
         "description": description,
         "tags": tags,

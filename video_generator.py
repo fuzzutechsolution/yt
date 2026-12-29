@@ -249,7 +249,10 @@ def _render_slide_frame(
             "is_light_card": False,
         },
     ]
-    th = scene_themes[scene_idx % len(scene_themes)]
+    # Hash headline so EVERY video starts with a DIFFERENT vibrant theme & background on the channel grid!
+    import hashlib
+    theme_seed = int(hashlib.md5(str(scene.get("headline", "")).encode("utf-8")).hexdigest()[:6], 16)
+    th = scene_themes[(theme_seed + scene_idx) % len(scene_themes)]
     primary = th["accent"]
     secondary = th["secondary"]
 
@@ -258,7 +261,7 @@ def _render_slide_frame(
         p for p in config.FLOW_BG_DIR.glob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
     )
     if flow_imgs:
-        chosen = flow_imgs[scene_idx % len(flow_imgs)]
+        chosen = flow_imgs[(theme_seed + scene_idx) % len(flow_imgs)]
         bg_raw = Image.open(chosen).convert("RGBA")
         img = ImageOps.fit(bg_raw, (width, height), method=Image.Resampling.LANCZOS)
         # Subtle tint overlay for crystal-clear readability
@@ -325,6 +328,48 @@ def _render_slide_frame(
     badge_text_col = (255, 255, 255, 255) if th["is_light_card"] else (8, 13, 28, 255)
     draw.rounded_rectangle((bx0, header_y - 6, bx0 + bw, header_y - 6 + bh), radius=bh // 2, fill=primary + (255,))
     draw.text((bx0 + 23, header_y + (2 if is_vertical else 1)), badge_text, font=badge_font, fill=badge_text_col)
+
+    # Special VIRAL FULL-BLEED COVER SLIDE for Shorts (makes every Short thumbnail on the grid 100% unique & clickable!)
+    if is_vertical and scene.get("is_cover"):
+        overlay_top = Image.new("RGBA", (width, height), (2, 10, 28, 120))
+        img = Image.alpha_composite(img, overlay_top)
+        draw = ImageDraw.Draw(img, "RGBA")
+
+        # Giant red/amber top badge
+        badge_text = str(scene.get("badge") or "MUST KNOW").upper()
+        bf = _load_font(44, bold=True)
+        bb = draw.textbbox((0, 0), badge_text, font=bf)
+        bw = (bb[2] - bb[0]) + 72
+        bx = (width - bw) // 2
+        draw.rounded_rectangle((bx, 310, bx + bw, 398), radius=24, fill=(220, 38, 38, 255), outline=(255, 255, 255, 240), width=4)
+        draw.text((bx + 36, 326), badge_text, font=bf, fill=(255, 255, 255, 255))
+
+        # MASSIVE 2-tone stacked cover headline (WHITE + BRIGHT YELLOW #FFD600)
+        cover_top = str(scene.get("headline") or "PYTHON HACK").upper()
+        cover_bot = str(scene.get("sub_headline") or "WATCH NOW").upper()
+        f_huge = _load_font(124, bold=True)
+        cy = 500
+        for txt, col in ((cover_top, (255, 255, 255)), (cover_bot, (255, 214, 0))):
+            for line in _wrap_text(draw, txt, f_huge, width - 120)[:2]:
+                lb = draw.textbbox((0, 0), line, font=f_huge)
+                lx = (width - (lb[2] - lb[0])) // 2
+                draw.text((lx + 6, cy + 8), line, font=f_huge, fill=(0, 0, 0, 220))
+                draw.text((lx, cy), line, font=f_huge, fill=col + (255,), stroke_width=8, stroke_fill=(2, 11, 31, 255))
+                cy += 146
+            cy += 22
+
+        # Glowing bottom pill matching FuzzuTech brand
+        pill_txt = "FREE CODE • GITHUB • @FUZZUTECH"
+        pf = _load_font(36, bold=True)
+        pb = draw.textbbox((0, 0), pill_txt, font=pf)
+        pw = (pb[2] - pb[0]) + 72
+        px = (width - pw) // 2
+        draw.rounded_rectangle((px, cy + 80, px + pw, cy + 168), radius=44, fill=(10, 108, 255, 255), outline=(255, 255, 255, 220), width=4)
+        draw.text((px + 36, cy + 102), pill_txt, font=pf, fill=(255, 255, 255, 255))
+
+        out_png.parent.mkdir(parents=True, exist_ok=True)
+        img.convert("RGB").save(out_png, format="PNG")
+        return out_png
 
     # Main content card (alternates rich dark navy & crisp WHITE card!)
     card_top = 220 if is_vertical else 142
