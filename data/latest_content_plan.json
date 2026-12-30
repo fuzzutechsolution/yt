@@ -1,46 +1,46 @@
 {
-  "created_at": "2026-12-30T20:12:00.708241+00:00",
-  "slug": "why-im-switching-from-python",
+  "created_at": "2026-12-30T20:53:52.120162+00:00",
+  "slug": "fundamentals-of-python-for-cybersecurity",
   "source_topic": {
-    "title": "Why I’m Switching From Python to Docker Agent for AI Agents",
-    "source": "youtube/better stack",
-    "url": "https://www.youtube.com/watch?v=Mph1H5u3yeA",
-    "engagement": 882.74,
-    "score": 15.9
+    "title": "Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate",
+    "source": "youtube/grow with google",
+    "url": "https://www.youtube.com/watch?v=4pe1fn3Gus0",
+    "engagement": 1989.0066666666667,
+    "score": 12.9
   },
-  "format": "long",
+  "format": "short",
   "resolution": [
-    1920,
-    1080
+    1080,
+    1920
   ],
-  "recommended_duration": "10-12 minutes structure (4K Watch-Hours Priority — counts toward 4,000 hrs!)",
+  "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
   "planner_engine": "free_local_unique_engine",
   "bgm": {
-    "mood": "Energetic Cyber Synth / Tech Trap (No Copyright)",
-    "suggested_search": "YouTube Audio Library: Future Tech / Cyberpunk Synth 110 BPM",
-    "base_freq": 110.0,
+    "mood": "Suspenseful Security Minimal Pulse (No Copyright)",
+    "suggested_search": "YouTube Audio Library: Dark Digital Tension 100 BPM",
+    "base_freq": 98.0,
     "chord_freqs": [
-      110.0,
-      164.81,
-      220.0
+      98.0,
+      146.83,
+      196.0
     ],
-    "pulse_hz": 2.0,
-    "id": "cyber_pulse"
+    "pulse_hz": 1.75,
+    "id": "alert_minimal"
   },
   "publish_schedule": {
-    "publish_ist": "2027-01-01 06:30 PM IST",
-    "publish_at_utc": "2027-01-01T13:00:00Z",
-    "reason": "Prime Coding Tutorial Slot (6:30 PM IST)"
+    "publish_ist": "2026-12-31 07:30 PM IST",
+    "publish_at_utc": "2026-12-31T14:00:00Z",
+    "reason": "Evening Peak (7:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Why I’m Switching From Python to Docker Agent for AI Agents\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Why I’m Switching From Python to Docker | Complete Coding Project & Source Code | FuzzuTech",
-  "thumbnail_headline": "BUILD THIS NOW",
-  "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
+  "video_title": "Cyber Alert! Hidden Risk? | Fundamentals of Python for Cybersecurity | #Shorts #FuzzuTech",
+  "thumbnail_headline": "CYBER ALERT!",
+  "thumbnail_subtext": "HIDDEN RISK?",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Why I’m Switching From Python to Docker | Complete Coding Project & Source Code | FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Why I’m Switching From Python to Docker Agent for AI Agents\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "Cyber Alert! Hidden Risk? | Fundamentals of Python for Cybersecurity | #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -51,7 +51,9 @@
     "github project",
     "learn coding",
     "software developer india",
-    "programming tutorial"
+    "programming tutorial",
+    "ethical hacking",
+    "cyber safety"
   ],
   "hashtags": [
     "#FuzzuTech",
@@ -61,76 +63,39 @@
   ],
   "scenes": [
     {
-      "badge": "INTRO",
-      "headline": "Why I’m Switching From Python to Docker",
+      "badge": "PRO SECRET",
+      "headline": "CYBER ALERT!",
+      "sub_headline": "HIDDEN RISK?",
       "filename": "main.py",
+      "is_cover": true,
       "bullets": [
-        "Step-by-step Hinglish coding guide",
-        "Real runnable code on GitHub",
-        "Blog post with copy-paste guide"
+        "Fundamentals of Python for Cybersecurity |",
+        "Full Free Code on GitHub"
       ],
       "code": "",
-      "narration": "Hello developers! Aaj ke FuzzuTech coding video mein hum step by step banayenge Why I’m Switching From Python to Docker. Video ke end mein aapko complete source code GitHub aur Blogger par mil jayega."
+      "narration": "Sirf 30 seconds mein samjho Fundamentals of Python for Cybersecurity | Google ka real secret!"
     },
     {
-      "badge": "SETUP",
-      "headline": "Step 1: Project Setup",
-      "filename": "terminal",
-      "bullets": [
-        "Clean project folder structure",
-        "100% Free tools — zero paid API",
-        "Ready for Windows & VS Code"
-      ],
-      "code": "mkdir fuzzutech_project\ncd fuzzutech_project\npython main.py",
-      "narration": "Sabse pehle terminal open karo aur project folder ready karo. Is project mein hum koi paid API use nahi kar rahe, saare tools bilkul free hain."
-    },
-    {
-      "badge": "CORE CODE",
-      "headline": "Step 2: Write Core Logic",
+      "badge": "EXPLAINED",
+      "headline": "HIDDEN RISK?",
       "filename": "main.py",
       "bullets": [
-        "Clean, readable, modular functions",
-        "Easy to customize & extend",
-        "Best practices for beginners"
+        "Asli concept in 10 sec",
+        "Topic: Fundamentals of Python for C"
       ],
-      "code": "def analyze_input(value: str) -> dict:\n    hits = [p for p in patterns\n            if re.search(p, value)]\n    return {'risk': len(hits) * 35,\n            'status': 'REVIEW' if hits else 'SAFE'}",
-      "narration": "Ab main.py file mein core logic likhte hain. Humne code ko chhote modular functions mein rakha hai taaki debugging aur scaling bilkul easy rahe."
+      "code": "import socket\nfor port in (21, 22, 80, 443, 3389):\n    s = socket.socket(); s.settimeout(0.4)\n    if s.connect_ex(('127.0.0.1', port)) == 0:\n        print('OPEN PORT:', port)",
+      "narration": "Aapke laptop par open ports hackers ke liye khule darwaze jaise hote hain. Python ke sirf paanch lines se scan kar sakte ho."
     },
     {
-      "badge": "LIVE OUTPUT",
-      "headline": "Step 3: Run & Verify Output",
-      "filename": "terminal",
-      "bullets": [
-        "Test with real sample inputs",
-        "Verify edge cases cleanly",
-        "Check logs & status output"
-      ],
-      "code": "$ python main.py\n[SAFE]   score=0  -> flutter.dev/docs\n[REVIEW] score=70 -> free-gift-login...",
-      "narration": "Ab terminal mein code run karke result check karte hain. Dekho har input par kitna crisp, clear aur instant output aa raha hai."
-    },
-    {
-      "badge": "PRO TIPS",
-      "headline": "Best Practices & Next Level",
-      "filename": "checklist.md",
-      "bullets": [
-        "Push clean code to GitHub",
-        "Document usage in README.md",
-        "Add End Screen & Playlist link"
-      ],
-      "code": "",
-      "narration": "Pro tip yaad rakhna: har project ke baad code ko GitHub par push karo, README update karo, aur YouTube par related playlist zaroor link karo."
-    },
-    {
-      "badge": "OUTRO",
-      "headline": "Get Source Code & Subscribe!",
+      "badge": "NEXT STEP",
+      "headline": "Code Chahiye?",
       "filename": "github.com",
       "bullets": [
         "GitHub: fuzzutechsolution/yt",
-        "Full article on FuzzuTech Blogger",
-        "Comment your next coding project!"
+        "Comment 'CODE' below!"
       ],
       "code": "",
-      "narration": "Complete source code GitHub aur Blogger par publish kar diya hai, link description mein hai. Video pasand aayi toh like karo, next project comment mein batao, aur FuzzuTech ko subscribe zaroor karo!"
+      "narration": "Full free code GitHub par hai — comment CODE aur subscribe FuzzuTech!"
     }
   ]
 }
