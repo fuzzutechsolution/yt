@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-29T21:31:59.904648+00:00",
-  "slug": "build-a-python-ai-agent",
+  "created_at": "2026-12-30T15:17:13.064818+00:00",
+  "slug": "guide-to-agentic-ai-build",
   "source_topic": {
-    "title": "Build a Python AI Agent in 10 Minutes",
-    "source": "youtube/tech with tim",
-    "url": "https://www.youtube.com/watch?v=gaGaPpnexxA",
-    "engagement": 1085.22,
-    "score": 13.1
+    "title": "Guide to Agentic AI – Build a Python Coding Agent with Gemini",
+    "source": "youtube/freecodecamp.org",
+    "url": "https://www.youtube.com/watch?v=YtHdaXuOAks",
+    "engagement": 2354.8,
+    "score": 18.8
   },
   "format": "short",
   "resolution": [
@@ -28,19 +28,19 @@
     "id": "tech_focus"
   },
   "publish_schedule": {
-    "publish_ist": "2026-12-30 07:30 PM IST",
-    "publish_at_utc": "2026-12-30T14:00:00Z",
+    "publish_ist": "2026-12-31 07:30 PM IST",
+    "publish_at_utc": "2026-12-31T14:00:00Z",
     "reason": "Evening Peak (7:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Build a Python AI Agent in 10 Minutes\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Guide to Agentic AI – Build a Python Coding Agent with Gemini\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "99% Devs Miss This: Build a Python AI Agent in 10 Minutes 🔥 #Shorts #Coding",
+  "video_title": "Ai Agent Khud Kaam Karega? | Guide to Agentic AI – Build a #Shorts #FuzzuTech",
   "thumbnail_headline": "AI AGENT",
   "thumbnail_subtext": "KHUD KAAM KAREGA?",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "99% Devs Miss This: Build a Python AI Agent in 10 Minutes 🔥 #Shorts #Coding\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Build a Python AI Agent in 10 Minutes\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "Ai Agent Khud Kaam Karega? | Guide to Agentic AI – Build a #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Guide to Agentic AI – Build a Python Coding Agent with Gemini\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -61,17 +61,17 @@
   ],
   "scenes": [
     {
-      "badge": "DEVELOPER ALERT",
+      "badge": "QUICK HACK",
       "headline": "AI AGENT",
       "sub_headline": "KHUD KAAM KAREGA?",
       "filename": "main.py",
       "is_cover": true,
       "bullets": [
-        "Build a Python AI Agent in 10 Minutes",
+        "Guide to Agentic AI – Build a",
         "Full Free Code on GitHub"
       ],
       "code": "",
-      "narration": "Hackers aur pro developers Build a Python AI Agent in 10 Minutes kaise use karte hain? Dekho!"
+      "narration": "Hackers aur pro developers Guide to Agentic AI – Build a kaise use karte hain? Dekho!"
     },
     {
       "badge": "EXPLAINED",
@@ -79,7 +79,7 @@
       "filename": "main.py",
       "bullets": [
         "Asli concept in 10 sec",
-        "Topic: Build a Python AI Agent in 1"
+        "Topic: Guide to Agentic AI – Build "
       ],
       "code": "def agent_loop(goal, tools):\n    step = plan_next(goal)\n    result = tools[step.name](**step.args)\n    return verify(goal, result)",
       "narration": "Normal chatbot sirf jawab deta hai, lekin AI agent khud plan banata hai, tools chalata hai, aur kaam verify karke complete karta hai."
@@ -93,7 +93,7 @@
         "Comment 'CODE' below!"
       ],
       "code": "",
-      "narration": "Save kar lo is Short ko — next part miss mat karna, subscribe FuzzuTech!"
+      "narration": "Aise hi daily real coding hacks ke liye abhi FuzzuTech subscribe karo!"
     }
   ]
 }

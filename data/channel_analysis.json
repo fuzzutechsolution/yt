@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-29T21:31:55.162150+00:00",
+  "analyzed_at": "2026-12-30T15:17:07.215495+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 190.2,
+  "avg_long_video_views": 187.9,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -16,7 +16,7 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 648,
+      "views": 649,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
@@ -37,12 +37,24 @@
     {
       "id": "nZkL1_9Jk-M",
       "title": "Build a Beautiful To-Do List App in Flutter 🚀 | CRUD & SharedPreferences | Tutorial #5",
-      "views": 382,
+      "views": 388,
       "duration_sec": 4646,
       "url": "https://www.youtube.com/watch?v=nZkL1_9Jk-M"
     }
   ],
   "recent_shorts": [
+    {
+      "id": "D8_GnH-3afk",
+      "title": "99% Devs Miss This: Build a Python AI Agent in 10 Minutes 🔥 #Shorts #Coding",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/D8_GnH-3afk"
+    },
+    {
+      "id": "HDINDni4YcM",
+      "title": "Python project #1 Network Scanner for cybersecurity 😱 Cyber Alert! #Python #Shorts",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/HDINDni4YcM"
+    },
     {
       "id": "JtrKPqO0k9k",
       "title": "Building AI Agents in Pure Python - Beginner Course! Must Watch #Shorts #FuzzuTech",
@@ -60,18 +72,6 @@
       "title": "20 God-Tier Cybersecurity Projects That Will Get! Must Watch #Shorts #FuzzuTech",
       "views": 0,
       "url": "https://www.youtube.com/shorts/RRUpSPDbZME"
-    },
-    {
-      "id": "K6xOOw1QXTE",
-      "title": "CyberShield AI Pro 🚀 | Python Cybersecurity Project! Must Watch #Shorts #FuzzuTech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/K6xOOw1QXTE"
-    },
-    {
-      "id": "IzzQIQE85ZY",
-      "title": "Python for Cybersecurity (Intermediate) Building your own! Must Watch #Shorts #FuzzuTech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/IzzQIQE85ZY"
     }
   ],
   "winning_keywords": [
@@ -89,10 +89,10 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 189.7,
+    "under_5_min": 183.3,
     "5_to_15_min": 199.9,
-    "15_to_40_min": 168.7,
-    "over_40_min": 209.0
+    "15_to_40_min": 168.8,
+    "over_40_min": 212.0
   },
   "best_duration_bucket": "over_40_min",
   "content_pillars": [
