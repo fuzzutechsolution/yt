@@ -1,61 +1,61 @@
 {
-  "fetched_at": "2026-12-30T15:17:13.064434+00:00",
+  "fetched_at": "2026-12-30T20:12:00.708069+00:00",
   "top_topics": [
     {
-      "title": "Guide to Agentic AI – Build a Python Coding Agent with Gemini",
-      "source": "youtube/freecodecamp.org",
-      "url": "https://www.youtube.com/watch?v=YtHdaXuOAks",
-      "engagement": 2354.8,
-      "score": 18.8
+      "title": "Why I’m Switching From Python to Docker Agent for AI Agents",
+      "source": "youtube/better stack",
+      "url": "https://www.youtube.com/watch?v=Mph1H5u3yeA",
+      "engagement": 882.74,
+      "score": 15.9
     },
     {
-      "title": "Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate",
-      "source": "youtube/grow with google",
-      "url": "https://www.youtube.com/watch?v=4pe1fn3Gus0",
-      "engagement": 1988.7133333333334,
-      "score": 12.9
-    },
-    {
-      "title": "Easy Python Projects to Start Your Cybersecurity Journey Today",
-      "source": "youtube/cyber suvi",
-      "url": "https://www.youtube.com/watch?v=CIZ3_S62kn8",
-      "engagement": 0.5533333333333333,
-      "score": 12.9
+      "title": "Turn Local LLM into AI Agent with Python",
+      "source": "youtube/python simplified",
+      "url": "https://www.youtube.com/watch?v=rYElE9GZudA",
+      "engagement": 314.8666666666667,
+      "score": 15.02
     },
     {
       "title": "Build Your First AI Agent in Python (Step by Step)",
       "source": "youtube/kevin stratvert",
       "url": "https://www.youtube.com/watch?v=YKPO2S6j7MM",
-      "engagement": 305.64,
+      "engagement": 305.9,
       "score": 12.65
+    },
+    {
+      "title": "Python for Hackers FULL Course | Bug Bounty & Ethical Hacking",
+      "source": "youtube/ryan john",
+      "url": "https://www.youtube.com/watch?v=XWuP5Yf5ILI",
+      "engagement": 7039.46,
+      "score": 12.5
     },
     {
       "title": "5 Python Coding Skills That Get You Hired in 2026",
       "source": "youtube/tech with tim",
       "url": "https://www.youtube.com/watch?v=FGBUPD-SHMw",
-      "engagement": 356.1333333333333,
+      "engagement": 356.1533333333333,
       "score": 12.27
     },
     {
       "title": "Flutter Tutorial for Beginners: Build App with AI (2026)",
       "source": "youtube/mikey no code",
       "url": "https://www.youtube.com/watch?v=VpWflY63-b8",
-      "engagement": 664.0933333333334,
+      "engagement": 664.8333333333334,
       "score": 12.2
+    },
+    {
+      "title": "Python for Cybersecurity Project Series Recap",
+      "source": "youtube/grant collins",
+      "url": "https://www.youtube.com/watch?v=JTnrBI9E4Vs",
+      "engagement": 64.00666666666666,
+      "score": 11.93
     },
     {
       "title": "Python Cybersecurity Project: Build a User Authentication System.",
       "source": "youtube/labcyber",
       "url": "https://www.youtube.com/watch?v=79ZNd0mWons",
-      "engagement": 1.68,
+      "engagement": 1.6933333333333334,
       "score": 11.41
-    },
-    {
-      "title": "10 Cybersecurity Projects That'll Make You DANGEROUSLY Smart",
-      "source": "youtube/cyberflow",
-      "url": "https://www.youtube.com/watch?v=XvHi5aJmGpc",
-      "engagement": 1220.4466666666667,
-      "score": 11.4
     }
   ]
 }

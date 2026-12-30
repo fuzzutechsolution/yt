@@ -1,5 +1,5 @@
 {
-  "analyzed_at": "2026-12-30T15:17:07.215495+00:00",
+  "analyzed_at": "2026-12-30T20:11:54.855085+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
@@ -89,7 +89,7 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 183.3,
+    "under_5_min": 183.5,
     "5_to_15_min": 199.9,
     "15_to_40_min": 168.8,
     "over_40_min": 212.0
