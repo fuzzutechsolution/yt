@@ -1,10 +1,10 @@
 {
-  "analyzed_at": "2026-12-30T20:53:46.387529+00:00",
+  "analyzed_at": "2026-12-31T15:23:20.811113+00:00",
   "channel_name": "FuzzuTech",
   "channel_url": "https://www.youtube.com/@fuzzutech",
   "total_long_videos_scanned": 30,
   "total_shorts_scanned": 20,
-  "avg_long_video_views": 188.0,
+  "avg_long_video_views": 185.7,
   "top_long_videos": [
     {
       "id": "5dayj_nJ5H8",
@@ -16,14 +16,14 @@
     {
       "id": "J9qIUvvvD74",
       "title": "Build a Secure Password Manager in Python 🔐 | Encryption + GUI Project",
-      "views": 649,
+      "views": 650,
       "duration_sec": 1344,
       "url": "https://www.youtube.com/watch?v=J9qIUvvvD74"
     },
     {
       "id": "2Y1-qxADHWQ",
       "title": "Build a Beautiful Flutter Login Screen 🔥 | Flutter Beginner Course Episode 3 🚀",
-      "views": 509,
+      "views": 512,
       "duration_sec": 695,
       "url": "https://www.youtube.com/watch?v=2Y1-qxADHWQ"
     },
@@ -37,12 +37,24 @@
     {
       "id": "nZkL1_9Jk-M",
       "title": "Build a Beautiful To-Do List App in Flutter 🚀 | CRUD & SharedPreferences | Tutorial #5",
-      "views": 388,
+      "views": 389,
       "duration_sec": 4646,
       "url": "https://www.youtube.com/watch?v=nZkL1_9Jk-M"
     }
   ],
   "recent_shorts": [
+    {
+      "id": "gfXD56HeSKk",
+      "title": "Cyber Alert! Hidden Risk? | Fundamentals of Python for Cybersecurity | #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/gfXD56HeSKk"
+    },
+    {
+      "id": "Ob1-uQ_KWE4",
+      "title": "Ai Agent Khud Kaam Karega? | Guide to Agentic AI – Build a #Shorts #FuzzuTech",
+      "views": 0,
+      "url": "https://www.youtube.com/shorts/Ob1-uQ_KWE4"
+    },
     {
       "id": "D8_GnH-3afk",
       "title": "99% Devs Miss This: Build a Python AI Agent in 10 Minutes 🔥 #Shorts #Coding",
@@ -60,18 +72,6 @@
       "title": "Building AI Agents in Pure Python - Beginner Course! Must Watch #Shorts #FuzzuTech",
       "views": 0,
       "url": "https://www.youtube.com/shorts/JtrKPqO0k9k"
-    },
-    {
-      "id": "dnWWVrIYGLE",
-      "title": "Build a Local AI Agent in 10 Minutes using Python! Must Watch #Shorts #FuzzuTech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/dnWWVrIYGLE"
-    },
-    {
-      "id": "RRUpSPDbZME",
-      "title": "20 God-Tier Cybersecurity Projects That Will Get! Must Watch #Shorts #FuzzuTech",
-      "views": 0,
-      "url": "https://www.youtube.com/shorts/RRUpSPDbZME"
     }
   ],
   "winning_keywords": [
@@ -89,10 +89,10 @@
     "manager"
   ],
   "duration_bucket_avg_views": {
-    "under_5_min": 183.6,
-    "5_to_15_min": 199.9,
-    "15_to_40_min": 168.8,
-    "over_40_min": 212.0
+    "under_5_min": 177.2,
+    "5_to_15_min": 200.3,
+    "15_to_40_min": 169.2,
+    "over_40_min": 213.0
   },
   "best_duration_bucket": "over_40_min",
   "content_pillars": [

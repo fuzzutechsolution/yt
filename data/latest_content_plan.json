@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-30T20:53:52.120162+00:00",
-  "slug": "fundamentals-of-python-for-cybersecurity",
+  "created_at": "2026-12-31T15:23:26.602768+00:00",
+  "slug": "langgraph-complete-course-for-beginners",
   "source_topic": {
-    "title": "Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate",
-    "source": "youtube/grow with google",
-    "url": "https://www.youtube.com/watch?v=4pe1fn3Gus0",
-    "engagement": 1989.0066666666667,
-    "score": 12.9
+    "title": "LangGraph Complete Course for Beginners – Complex AI Agents with Python",
+    "source": "youtube/freecodecamp.org",
+    "url": "https://www.youtube.com/watch?v=jGg_1h0qzaM",
+    "engagement": 8400.413333333334,
+    "score": 15.9
   },
   "format": "short",
   "resolution": [
@@ -16,31 +16,31 @@
   "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
   "planner_engine": "free_local_unique_engine",
   "bgm": {
-    "mood": "Suspenseful Security Minimal Pulse (No Copyright)",
-    "suggested_search": "YouTube Audio Library: Dark Digital Tension 100 BPM",
-    "base_freq": 98.0,
+    "mood": "Energetic Cyber Synth / Tech Trap (No Copyright)",
+    "suggested_search": "YouTube Audio Library: Future Tech / Cyberpunk Synth 110 BPM",
+    "base_freq": 110.0,
     "chord_freqs": [
-      98.0,
-      146.83,
-      196.0
+      110.0,
+      164.81,
+      220.0
     ],
-    "pulse_hz": 1.75,
-    "id": "alert_minimal"
+    "pulse_hz": 2.0,
+    "id": "cyber_pulse"
   },
   "publish_schedule": {
-    "publish_ist": "2026-12-31 07:30 PM IST",
-    "publish_at_utc": "2026-12-31T14:00:00Z",
+    "publish_ist": "2027-01-01 07:30 PM IST",
+    "publish_at_utc": "2027-01-01T14:00:00Z",
     "reason": "Evening Peak (7:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: LangGraph Complete Course for Beginners – Complex AI Agents with Python\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Cyber Alert! Hidden Risk? | Fundamentals of Python for Cybersecurity | #Shorts #FuzzuTech",
-  "thumbnail_headline": "CYBER ALERT!",
-  "thumbnail_subtext": "HIDDEN RISK?",
+  "video_title": "Ai Agent Khud Kaam Karega? | LangGraph Complete Course for Beginners –  #Shorts #FuzzuTech",
+  "thumbnail_headline": "AI AGENT",
+  "thumbnail_subtext": "KHUD KAAM KAREGA?",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Cyber Alert! Hidden Risk? | Fundamentals of Python for Cybersecurity | #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Fundamentals of Python for Cybersecurity | Google Cybersecurity Certificate\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "Ai Agent Khud Kaam Karega? | LangGraph Complete Course for Beginners –  #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: LangGraph Complete Course for Beginners – Complex AI Agents with Python\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -51,9 +51,7 @@
     "github project",
     "learn coding",
     "software developer india",
-    "programming tutorial",
-    "ethical hacking",
-    "cyber safety"
+    "programming tutorial"
   ],
   "hashtags": [
     "#FuzzuTech",
@@ -63,28 +61,28 @@
   ],
   "scenes": [
     {
-      "badge": "PRO SECRET",
-      "headline": "CYBER ALERT!",
-      "sub_headline": "HIDDEN RISK?",
+      "badge": "QUICK HACK",
+      "headline": "AI AGENT",
+      "sub_headline": "KHUD KAAM KAREGA?",
       "filename": "main.py",
       "is_cover": true,
       "bullets": [
-        "Fundamentals of Python for Cybersecurity |",
+        "LangGraph Complete Course for Beginners – ",
         "Full Free Code on GitHub"
       ],
       "code": "",
-      "narration": "Sirf 30 seconds mein samjho Fundamentals of Python for Cybersecurity | Google ka real secret!"
+      "narration": "Sirf 30 seconds mein samjho LangGraph Complete Course for Beginners – Complex ka real secret!"
     },
     {
       "badge": "EXPLAINED",
-      "headline": "HIDDEN RISK?",
+      "headline": "KHUD KAAM KAREGA?",
       "filename": "main.py",
       "bullets": [
         "Asli concept in 10 sec",
-        "Topic: Fundamentals of Python for C"
+        "Topic: LangGraph Complete Course fo"
       ],
-      "code": "import socket\nfor port in (21, 22, 80, 443, 3389):\n    s = socket.socket(); s.settimeout(0.4)\n    if s.connect_ex(('127.0.0.1', port)) == 0:\n        print('OPEN PORT:', port)",
-      "narration": "Aapke laptop par open ports hackers ke liye khule darwaze jaise hote hain. Python ke sirf paanch lines se scan kar sakte ho."
+      "code": "def agent_loop(goal, tools):\n    step = plan_next(goal)\n    result = tools[step.name](**step.args)\n    return verify(goal, result)",
+      "narration": "Normal chatbot sirf jawab deta hai, lekin AI agent khud plan banata hai, tools chalata hai, aur kaam verify karke complete karta hai."
     },
     {
       "badge": "NEXT STEP",
@@ -95,7 +93,7 @@
         "Comment 'CODE' below!"
       ],
       "code": "",
-      "narration": "Full free code GitHub par hai — comment CODE aur subscribe FuzzuTech!"
+      "narration": "Aise hi daily real coding hacks ke liye abhi FuzzuTech subscribe karo!"
     }
   ]
 }
