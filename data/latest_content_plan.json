@@ -1,46 +1,46 @@
 {
-  "created_at": "2026-12-31T15:23:26.602768+00:00",
-  "slug": "langgraph-complete-course-for-beginners",
+  "created_at": "2026-12-31T20:30:34.728603+00:00",
+  "slug": "build-deploy-a-python-ai",
   "source_topic": {
-    "title": "LangGraph Complete Course for Beginners – Complex AI Agents with Python",
-    "source": "youtube/freecodecamp.org",
-    "url": "https://www.youtube.com/watch?v=jGg_1h0qzaM",
-    "engagement": 8400.413333333334,
-    "score": 15.9
+    "title": "Build & Deploy a Python AI Agent in 20 Minutes",
+    "source": "youtube/tech with tim",
+    "url": "https://www.youtube.com/watch?v=eSbeub2ZeNk",
+    "engagement": 354.98,
+    "score": 13.06
   },
-  "format": "short",
+  "format": "long",
   "resolution": [
-    1080,
-    1920
+    1920,
+    1080
   ],
-  "recommended_duration": "45-55 seconds (Traffic funnel Short → link Long coding video)",
+  "recommended_duration": "10-12 minutes structure (4K Watch-Hours Priority — counts toward 4,000 hrs!)",
   "planner_engine": "free_local_unique_engine",
   "bgm": {
-    "mood": "Energetic Cyber Synth / Tech Trap (No Copyright)",
-    "suggested_search": "YouTube Audio Library: Future Tech / Cyberpunk Synth 110 BPM",
-    "base_freq": 110.0,
+    "mood": "Clean Modern Tech Lo-Fi / Coding Beat (No Copyright)",
+    "suggested_search": "YouTube Audio Library: Ambient Coding Lo-Fi 90 BPM",
+    "base_freq": 130.81,
     "chord_freqs": [
-      110.0,
-      164.81,
-      220.0
+      130.81,
+      196.0,
+      261.63
     ],
-    "pulse_hz": 2.0,
-    "id": "cyber_pulse"
+    "pulse_hz": 1.25,
+    "id": "tech_focus"
   },
   "publish_schedule": {
-    "publish_ist": "2027-01-01 07:30 PM IST",
-    "publish_at_utc": "2027-01-01T14:00:00Z",
-    "reason": "Evening Peak (7:30 PM IST)"
+    "publish_ist": "2027-01-02 06:30 PM IST",
+    "publish_at_utc": "2027-01-02T13:00:00Z",
+    "reason": "Prime Coding Tutorial Slot (6:30 PM IST)"
   },
   "code_filename": "main.py",
-  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: LangGraph Complete Course for Beginners – Complex AI Agents with Python\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "project_code": "\"\"\"\nFuzzuTech (@fuzzutech) Project: Build & Deploy a Python AI Agent in 20 Minutes\nGitHub: https://github.com/fuzzutechsolution/yt\nBlogger: https://www.blogger.com/blog/posts/5868977856831527686\n\"\"\"\n\nfrom datetime import datetime\nimport re\n\n\ndef analyze_input(value: str) -> dict:\n    \"\"\"Validate and inspect input for safety and structure.\"\"\"\n    suspicious_patterns = [r\"login\", r\"verify\", r\"free-gift\", r\"urgent\", r\"password\"]\n    hits = [p for p in suspicious_patterns if re.search(p, value, re.IGNORECASE)]\n    return {\n        \"input\": value,\n        \"risk_score\": min(100, len(hits) * 35),\n        \"flags\": hits,\n        \"status\": \"REVIEW\" if hits else \"SAFE\",\n        \"checked_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n\n\ndef main() -> None:\n    print(\"=== FuzzuTech Practical Project ===\")\n    samples = [\n        \"https://flutter.dev/docs\",\n        \"http://free-gift-login-verify.example.com\",\n    ]\n    for item in samples:\n        result = analyze_input(item)\n        print(f\"[{result['status']}] score={result['risk_score']} -> {result['input']}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
   "github_repo_url": "https://github.com/fuzzutechsolution/yt",
   "blogger_blog_id": "5868977856831527686",
-  "video_title": "Ai Agent Khud Kaam Karega? | LangGraph Complete Course for Beginners –  #Shorts #FuzzuTech",
-  "thumbnail_headline": "AI AGENT",
-  "thumbnail_subtext": "KHUD KAAM KAREGA?",
+  "video_title": "Build & Deploy a Python AI Agent in 20 Minutes | Full Code | FuzzuTech",
+  "thumbnail_headline": "BUILD THIS NOW",
+  "thumbnail_subtext": "FREE CODE • GITHUB • FUZZUTECH",
   "playlist_suggestion": "Python Practical & Cybersecurity Projects",
-  "description": "Ai Agent Khud Kaam Karega? | LangGraph Complete Course for Beginners –  #Shorts #FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: LangGraph Complete Course for Beginners – Complex AI Agents with Python\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
+  "description": "Build & Deploy a Python AI Agent in 20 Minutes | Full Code | FuzzuTech\n\n📂 Complete Source Code (GitHub):\nhttps://github.com/fuzzutechsolution/yt\n\n📝 Full Written Guide (Blogger):\nhttps://www.blogger.com/blog/posts/5868977856831527686\n\n🎯 Topic Covered: Build & Deploy a Python AI Agent in 20 Minutes\n📺 Recommended Playlist (End Screen): Python Practical & Cybersecurity Projects\n\n📌 Timestamps:\n00:00 Intro & Project Goal\n00:15 Project Setup\n00:30 Core Coding Logic\n00:45 Live Output & Pro Tips\n\n🔔 Subscribe to @fuzzutech for Python, Flutter, AI & Cybersecurity projects!\n\n#FuzzuTech #Python #Coding #Programming\n",
   "tags": [
     "fuzzutech",
     "coding in hinglish",
@@ -61,39 +61,76 @@
   ],
   "scenes": [
     {
-      "badge": "QUICK HACK",
-      "headline": "AI AGENT",
-      "sub_headline": "KHUD KAAM KAREGA?",
+      "badge": "INTRO",
+      "headline": "Build & Deploy a Python AI Agent in 20 Minutes",
       "filename": "main.py",
-      "is_cover": true,
       "bullets": [
-        "LangGraph Complete Course for Beginners – ",
-        "Full Free Code on GitHub"
+        "Step-by-step Hinglish coding guide",
+        "Real runnable code on GitHub",
+        "Blog post with copy-paste guide"
       ],
       "code": "",
-      "narration": "Sirf 30 seconds mein samjho LangGraph Complete Course for Beginners – Complex ka real secret!"
+      "narration": "Hello developers! Aaj ke FuzzuTech coding video mein hum step by step banayenge Build & Deploy a Python AI Agent in 20 Minutes. Video ke end mein aapko complete source code GitHub aur Blogger par mil jayega."
     },
     {
-      "badge": "EXPLAINED",
-      "headline": "KHUD KAAM KAREGA?",
+      "badge": "SETUP",
+      "headline": "Step 1: Project Setup",
+      "filename": "terminal",
+      "bullets": [
+        "Clean project folder structure",
+        "100% Free tools — zero paid API",
+        "Ready for Windows & VS Code"
+      ],
+      "code": "mkdir fuzzutech_project\ncd fuzzutech_project\npython main.py",
+      "narration": "Sabse pehle terminal open karo aur project folder ready karo. Is project mein hum koi paid API use nahi kar rahe, saare tools bilkul free hain."
+    },
+    {
+      "badge": "CORE CODE",
+      "headline": "Step 2: Write Core Logic",
       "filename": "main.py",
       "bullets": [
-        "Asli concept in 10 sec",
-        "Topic: LangGraph Complete Course fo"
+        "Clean, readable, modular functions",
+        "Easy to customize & extend",
+        "Best practices for beginners"
       ],
-      "code": "def agent_loop(goal, tools):\n    step = plan_next(goal)\n    result = tools[step.name](**step.args)\n    return verify(goal, result)",
-      "narration": "Normal chatbot sirf jawab deta hai, lekin AI agent khud plan banata hai, tools chalata hai, aur kaam verify karke complete karta hai."
+      "code": "def analyze_input(value: str) -> dict:\n    hits = [p for p in patterns\n            if re.search(p, value)]\n    return {'risk': len(hits) * 35,\n            'status': 'REVIEW' if hits else 'SAFE'}",
+      "narration": "Ab main.py file mein core logic likhte hain. Humne code ko chhote modular functions mein rakha hai taaki debugging aur scaling bilkul easy rahe."
     },
     {
-      "badge": "NEXT STEP",
-      "headline": "Code Chahiye?",
+      "badge": "LIVE OUTPUT",
+      "headline": "Step 3: Run & Verify Output",
+      "filename": "terminal",
+      "bullets": [
+        "Test with real sample inputs",
+        "Verify edge cases cleanly",
+        "Check logs & status output"
+      ],
+      "code": "$ python main.py\n[SAFE]   score=0  -> flutter.dev/docs\n[REVIEW] score=70 -> free-gift-login...",
+      "narration": "Ab terminal mein code run karke result check karte hain. Dekho har input par kitna crisp, clear aur instant output aa raha hai."
+    },
+    {
+      "badge": "PRO TIPS",
+      "headline": "Best Practices & Next Level",
+      "filename": "checklist.md",
+      "bullets": [
+        "Push clean code to GitHub",
+        "Document usage in README.md",
+        "Add End Screen & Playlist link"
+      ],
+      "code": "",
+      "narration": "Pro tip yaad rakhna: har project ke baad code ko GitHub par push karo, README update karo, aur YouTube par related playlist zaroor link karo."
+    },
+    {
+      "badge": "OUTRO",
+      "headline": "Get Source Code & Subscribe!",
       "filename": "github.com",
       "bullets": [
         "GitHub: fuzzutechsolution/yt",
-        "Comment 'CODE' below!"
+        "Full article on FuzzuTech Blogger",
+        "Comment your next coding project!"
       ],
       "code": "",
-      "narration": "Aise hi daily real coding hacks ke liye abhi FuzzuTech subscribe karo!"
+      "narration": "Complete source code GitHub aur Blogger par publish kar diya hai, link description mein hai. Video pasand aayi toh like karo, next project comment mein batao, aur FuzzuTech ko subscribe zaroor karo!"
     }
   ]
 }
