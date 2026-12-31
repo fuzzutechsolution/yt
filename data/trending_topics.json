@@ -1,25 +1,18 @@
 {
-  "fetched_at": "2026-12-31T20:30:34.728192+00:00",
+  "fetched_at": "2026-12-31T21:02:15.493214+00:00",
   "top_topics": [
-    {
-      "title": "Build & Deploy a Python AI Agent in 20 Minutes",
-      "source": "youtube/tech with tim",
-      "url": "https://www.youtube.com/watch?v=eSbeub2ZeNk",
-      "engagement": 354.98,
-      "score": 13.06
-    },
     {
       "title": "Build Your First AI Agent in Python (Step by Step)",
       "source": "youtube/kevin stratvert",
       "url": "https://www.youtube.com/watch?v=YKPO2S6j7MM",
-      "engagement": 306.73333333333335,
+      "engagement": 306.85333333333335,
       "score": 12.66
     },
     {
       "title": "Python for Hackers FULL Course | Bug Bounty & Ethical Hacking",
       "source": "youtube/ryan john",
       "url": "https://www.youtube.com/watch?v=XWuP5Yf5ILI",
-      "engagement": 7042.113333333334,
+      "engagement": 7042.12,
       "score": 12.5
     },
     {
@@ -33,15 +26,8 @@
       "title": "Flutter Tutorial for Beginners: Build App with AI (2026)",
       "source": "youtube/mikey no code",
       "url": "https://www.youtube.com/watch?v=VpWflY63-b8",
-      "engagement": 666.1933333333334,
+      "engagement": 666.18,
       "score": 12.2
-    },
-    {
-      "title": "Python for Cybersecurity Project Series Recap",
-      "source": "youtube/grant collins",
-      "url": "https://www.youtube.com/watch?v=JTnrBI9E4Vs",
-      "engagement": 64.00666666666666,
-      "score": 11.93
     },
     {
       "title": "Python Cybersecurity Project: Build a User Authentication System.",
@@ -54,8 +40,22 @@
       "title": "10 Cybersecurity Projects That'll Make You DANGEROUSLY Smart",
       "source": "youtube/cyberflow",
       "url": "https://www.youtube.com/watch?v=XvHi5aJmGpc",
-      "engagement": 1222.6266666666668,
+      "engagement": 1222.5733333333333,
       "score": 11.4
+    },
+    {
+      "title": "AI Agents Explained - What Is an AI Agent and how to build one? (Real Examples, Not Hype)",
+      "source": "youtube/tech with tim",
+      "url": "https://www.youtube.com/watch?v=ZvDkJsKE80k",
+      "engagement": 3806.5466666666666,
+      "score": 11.4
+    },
+    {
+      "title": "Python Project Structure Explained: The Ultimate Guide for 2026",
+      "source": "youtube/codelucky",
+      "url": "https://www.youtube.com/watch?v=b-LJ1xzIo8Q",
+      "engagement": 59.2,
+      "score": 10.79
     }
   ]
 }
