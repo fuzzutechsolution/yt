@@ -45,7 +45,7 @@ AUTO_UPLOAD_ENABLED = os.getenv("AUTO_UPLOAD_ENABLED", "false").lower() == "true
 
 # Voiceover defaults (edge-tts neural voices - 100% FREE)
 DEFAULT_TTS_VOICE = os.getenv("TTS_VOICE", "hi-IN-MadhurNeural")
-DEFAULT_TTS_RATE = os.getenv("TTS_RATE", "+5%")
+DEFAULT_TTS_RATE = os.getenv("TTS_RATE", "+12%")
 
 # Output directories
 OUTPUT_DIR = BASE_DIR / "output"

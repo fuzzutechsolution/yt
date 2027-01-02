@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 import config
 
-XFADE_TRANSITIONS = ["slideleft", "smoothup", "wipeleft", "fadeblack", "circleopen", "slideright"]
+XFADE_TRANSITIONS = ["slideleft", "circleopen", "smoothup", "wipeleft", "radial", "pixelize", "fadeblack", "slideright"]
 CODE_KEYWORDS = {
     "def", "class", "import", "from", "return", "if", "else", "elif", "for", "in",
     "while", "try", "except", "async", "await", "final", "const", "void", "bool",
@@ -578,10 +578,10 @@ def _render_scene_video_only(
 
 
 def _build_ass_file(ass_path: Path, cues: list[tuple[float, float, str]], width: int, height: int) -> None:
-    """Create stylish dynamic phrase-by-phrase ASS subtitles."""
+    """Create punchy creator-style dynamic ASS subtitles (Hormozi-inspired pop colors)."""
     is_vertical = height > width
-    font_size = 54 if is_vertical else 44
-    margin_v = 195 if is_vertical else 58
+    font_size = 62 if is_vertical else 46
+    margin_v = 210 if is_vertical else 56
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -590,16 +590,16 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,Segoe UI,{font_size},&H0000D7FF,&H00FFFFFF,&H00080D1C,&H99080D1C,-1,0,0,0,100,100,0,0,3,3,0,2,60,60,{margin_v},1
+Style: Default,Segoe UI,{font_size},&H0000D7FF,&H00FFFFFF,&H00020B1F,&HCC020B1F,-1,0,0,0,100,100,0,0,3,4,1,2,50,50,{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+    pop_colors = [r"{\c&H0000D6FF&}", r"{\c&H00FFFFFF&}", r"{\c&H00FFE04D&}"]
     lines = [header]
     for idx, (s, e, text) in enumerate(cues):
-        clean = text.replace("{", "").replace("}", "").replace("\n", " ")
-        # Alternate crisp Amber & White highlight for energetic changing feel!
-        color_tag = r"{\c&H0000D4FF&}" if idx % 2 == 0 else r"{\c&H00FFFFFF&}"
+        clean = text.replace("{", "").replace("}", "").replace("\n", " ").upper() if is_vertical else text.replace("{", "").replace("}", "").replace("\n", " ")
+        color_tag = pop_colors[idx % len(pop_colors)]
         lines.append(f"Dialogue: 0,{_format_ass_time(s)},{_format_ass_time(e)},Default,,0,0,0,,{color_tag}{clean}\n")
     ass_path.write_text("".join(lines), encoding="utf-8")
 
