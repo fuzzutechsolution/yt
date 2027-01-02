@@ -535,6 +535,260 @@ def _generate_ambient_bgm(out_wav: Path, duration_sec: float, bgm_profile: dict[
     return out_wav
 
 
+def _ease_out_cubic(t: float) -> float:
+    t = max(0.0, min(1.0, t))
+    return 1.0 - (1.0 - t) ** 3
+
+
+def _draw_traced_rounded_border(
+    draw: ImageDraw.ImageDraw,
+    rect: tuple[int, int, int, int],
+    progress: float,
+    color: tuple[int, int, int, int],
+    width: int = 8,
+) -> None:
+    """Draw/trace a yellow border progressively around all 4 sides of the card."""
+    x0, y0, x1, y1 = rect
+    w = max(1, x1 - x0)
+    h = max(1, y1 - y0)
+    perim = 2 * (w + h)
+    rem = perim * max(0.0, min(1.0, progress))
+    # Top edge (L -> R)
+    seg = min(rem, w)
+    if seg > 0:
+        draw.line([(x0, y0), (x0 + seg, y0)], fill=color, width=width)
+    rem -= seg
+    # Right edge (T -> B)
+    seg = min(rem, h)
+    if seg > 0:
+        draw.line([(x1, y0), (x1, y0 + seg)], fill=color, width=width)
+    rem -= seg
+    # Bottom edge (R -> L)
+    seg = min(rem, w)
+    if seg > 0:
+        draw.line([(x1, y1), (x1 - seg, y1)], fill=color, width=width)
+    rem -= seg
+    # Left edge (B -> T)
+    seg = min(rem, h)
+    if seg > 0:
+        draw.line([(x0, y1), (x0, y1 - seg)], fill=color, width=width)
+
+
+def _draw_pointer_cursor(draw: ImageDraw.ImageDraw, x: int, y: int, clicked: bool = False) -> None:
+    """Draw a crisp white arrow cursor with dark outline + optional click ripple."""
+    if clicked:
+        draw.ellipse((x - 36, y - 36, x + 36, y + 36), outline=(255, 214, 0, 220), width=5)
+        draw.ellipse((x - 56, y - 56, x + 56, y + 56), outline=(0, 229, 255, 160), width=3)
+    pts = [
+        (x, y),
+        (x, y + 54),
+        (x + 15, y + 40),
+        (x + 28, y + 62),
+        (x + 39, y + 56),
+        (x + 26, y + 34),
+        (x + 44, y + 32),
+    ]
+    draw.polygon(pts, fill=(255, 255, 255, 255), outline=(2, 11, 31, 255))
+
+
+def _render_animated_cta_scene(
+    scene: dict[str, Any],
+    scene_idx: int,
+    total_scenes: int,
+    duration_sec: float,
+    width: int,
+    height: int,
+    out_mp4: Path,
+    fps: int = 30,
+) -> Path:
+    """Motion-graphics 30fps CTA scene:
+    - Card zoom-in + clockwise traced yellow border (0.0s - 0.8s)
+    - 'Comment CODE!' pop-up + wiggle/shake (0.3s - 1.2s)
+    - 2 action boxes slide-up one by one + pulsing yellow number circles (1, 2)
+    - Animated bottom comment box typing 'CODE' + gliding cursor clicking Send!
+    """
+    import math
+
+    total_frames = max(1, int(round(duration_sec * fps)))
+    bg_base = Image.new("RGBA", (width, height), (3, 14, 38, 255))
+    bdraw = ImageDraw.Draw(bg_base, "RGBA")
+    flow_imgs = sorted(
+        p for p in config.FLOW_BG_DIR.glob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+    )
+    if flow_imgs:
+        raw = Image.open(flow_imgs[scene_idx % len(flow_imgs)]).convert("RGBA")
+        bg_base = ImageOps.fit(raw, (width, height), method=Image.Resampling.LANCZOS)
+        tint = Image.new("RGBA", (width, height), (3, 14, 38, 145))
+        bg_base = Image.alpha_composite(bg_base, tint)
+        bdraw = ImageDraw.Draw(bg_base, "RGBA")
+
+    # Subtle grid & story progress bar
+    for gx in range(0, width, 72):
+        bdraw.line([(gx, 0), (gx, height)], fill=(28, 52, 98, 160), width=1)
+    for gy in range(0, height, 72):
+        bdraw.line([(0, gy), (width, gy)], fill=(28, 52, 98, 160), width=1)
+
+    pad_x = 70
+    top_bar_y = 62
+    gap = 10
+    seg_w = (width - 2 * pad_x - gap * (total_scenes - 1)) // total_scenes
+    for i in range(total_scenes):
+        x0 = pad_x + i * (seg_w + gap)
+        bdraw.rounded_rectangle((x0, top_bar_y, x0 + seg_w, top_bar_y + 10), radius=5, fill=(255, 214, 0, 255))
+
+    brand_font = _load_font(28, bold=True)
+    bdraw.text((pad_x, top_bar_y + 34), f"{config.CHANNEL_NAME.upper()}  •  {config.CHANNEL_HANDLE}", font=brand_font, fill=(230, 242, 255, 255))
+    cta_badge_f = _load_font(26, bold=True)
+    bdraw.rounded_rectangle((width - pad_x - 160, top_bar_y + 28, width - pad_x, top_bar_y + 76), radius=24, fill=(255, 214, 0, 255))
+    bdraw.text((width - pad_x - 108, top_bar_y + 36), "CTA", font=cta_badge_f, fill=(2, 11, 31, 255))
+
+    heading_text = str(scene.get("headline") or "Comment CODE!").strip()
+    bullets = [str(b).strip() for b in (scene.get("bullets") or []) if str(b).strip()]
+    box_labels = [
+        bullets[0] if len(bullets) > 0 else "GitHub: fuzzutechsolution/yt",
+        bullets[1] if len(bullets) > 1 else "Subscribe @fuzzutech Daily!",
+    ]
+
+    # Target geometry for final card
+    cx, cy = width // 2, 760
+    card_w, card_h = width - 140, 1080
+    base_heading_font = _load_font(78, bold=True)
+    box_font = _load_font(38, bold=True)
+    num_font = _load_font(34, bold=True)
+    comment_font = _load_font(42, bold=True)
+    small_font = _load_font(26, bold=True)
+    send_font = _load_font(34, bold=True)
+
+    proc = subprocess.Popen(
+        [
+            "ffmpeg", "-y",
+            "-f", "rawvideo", "-vcodec", "rawvideo",
+            "-s", f"{width}x{height}", "-pix_fmt", "rgb24", "-r", str(fps),
+            "-i", "-",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-pix_fmt", "yuv420p",
+            str(out_mp4),
+        ],
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+
+    try:
+        for f_idx in range(total_frames):
+            t = f_idx / fps
+            frame = bg_base.copy()
+            draw = ImageDraw.Draw(frame, "RGBA")
+
+            # 1) Dark card ZOOM-IN (0.0s -> 0.55s) + clockwise YELLOW BORDER TRACE (0.0s -> 0.9s)
+            z_prog = _ease_out_cubic(t / 0.55)
+            scale = 0.72 + 0.28 * z_prog
+            cur_w, cur_h = int(card_w * scale), int(card_h * scale)
+            x0, y0 = cx - cur_w // 2, cy - cur_h // 2
+            x1, y1 = x0 + cur_w, y0 + cur_h
+            draw.rounded_rectangle((x0, y0, x1, y1), radius=34, fill=(8, 18, 42, 240))
+
+            border_prog = _ease_out_cubic(t / 0.95)
+            _draw_traced_rounded_border(draw, (x0, y0, x1, y1), border_prog, (255, 214, 0, 255), width=8)
+
+            # 2) 'Comment CODE!' POP-UP + WIGGLE/SHAKE (starts at 0.30s)
+            if t >= 0.30:
+                ht = t - 0.30
+                pop = _ease_out_cubic(ht / 0.30)
+                wiggle_x = int(math.sin(ht * 28.0) * 14 * math.exp(-ht * 2.4))
+                wiggle_y = int((1.0 - pop) * 55)
+                hx = x0 + 60 + wiggle_x
+                hy = y0 + 78 + wiggle_y
+                draw.text((hx + 4, hy + 5), heading_text, font=base_heading_font, fill=(0, 0, 0, 200))
+                draw.text((hx, hy), heading_text, font=base_heading_font, fill=(255, 255, 255, 255))
+                draw.rounded_rectangle((hx, hy + 96, hx + int(220 * pop), hy + 106), radius=5, fill=(255, 214, 0, 255))
+
+            # 3) Two Action Boxes SLIDE-UP one by one + PULSING yellow circles (1, 2)
+            box_starts = [0.65, 1.15]
+            for bi, label in enumerate(box_labels):
+                if t < box_starts[bi]:
+                    continue
+                bt = t - box_starts[bi]
+                slide = _ease_out_cubic(bt / 0.45)
+                slide_off = int((1.0 - slide) * 120)
+                bx0, bx1 = x0 + 54, x1 - 54
+                by0 = y0 + 250 + bi * 170 + slide_off
+                by1 = by0 + 132
+                draw.rounded_rectangle((bx0, by0, bx1, by1), radius=22, fill=(18, 40, 88, 255), outline=(66, 134, 246, 255), width=3)
+
+                # Pulsing yellow number circle
+                pulse = 1.0 + 0.14 * math.sin(t * 7.5 + bi * 1.5)
+                pr = int(32 * pulse)
+                pcx, pcy = bx0 + 56, (by0 + by1) // 2
+                draw.ellipse((pcx - pr, pcy - pr, pcx + pr, pcy + pr), fill=(255, 214, 0, 255))
+                draw.text((pcx - 10, pcy - 20), str(bi + 1), font=num_font, fill=(2, 11, 31, 255))
+
+                b_lines = _wrap_text(draw, label, box_font, (bx1 - bx0) - 135)[:2]
+                ty = by0 + (40 if len(b_lines) == 1 else 22)
+                for bl in b_lines:
+                    draw.text((bx0 + 114, ty), bl, font=box_font, fill=(255, 255, 255, 255))
+                    ty += 46
+
+            # 4) Animated BOTTOM Comment Box typing "CODE" + Gliding Cursor clicking Send! (fills empty space!)
+            if t >= 1.25:
+                ct = t - 1.25
+                c_slide = _ease_out_cubic(ct / 0.45)
+                c_off = int((1.0 - c_slide) * 90)
+                cb_x0, cb_x1 = x0 + 54, x1 - 54
+                cb_y0 = y0 + 660 + c_off
+                cb_y1 = cb_y0 + 310
+
+                draw.rounded_rectangle((cb_x0, cb_y0, cb_x1, cb_y1), radius=26, fill=(12, 24, 54, 255), outline=(29, 138, 255, 220), width=3)
+                draw.text((cb_x0 + 34, cb_y0 + 28), "DROP A COMMENT TO GET FREE CODE", font=small_font, fill=(156, 186, 232, 255))
+
+                # Input field
+                in_x0, in_y0, in_x1, in_y1 = cb_x0 + 32, cb_y0 + 88, cb_x1 - 220, cb_y0 + 190
+                draw.rounded_rectangle((in_x0, in_y0, in_x1, in_y1), radius=18, fill=(5, 11, 26, 255), outline=(92, 132, 200, 255), width=2)
+
+                # Typing "CODE" letter by letter
+                target_word = "CODE"
+                typed_len = min(len(target_word), int(max(0.0, ct - 0.55) / 0.32))
+                typed_str = target_word[:typed_len]
+                caret = "|" if int(t * 3.5) % 2 == 0 and typed_len < len(target_word) else ""
+                draw.text((in_x0 + 28, in_y0 + 26), typed_str + caret, font=comment_font, fill=(255, 214, 0, 255))
+
+                # Send Button
+                snd_x0, snd_y0, snd_x1, snd_y1 = in_x1 + 20, in_y0, cb_x1 - 32, in_y1
+                click_t = 3.05
+                is_sent = ct >= click_t
+                is_clicking = click_t <= ct <= click_t + 0.35
+                btn_fill = (16, 185, 129, 255) if is_sent else (255, 214, 0, 255)
+                btn_txt = "SENT!" if is_sent else "SEND"
+                btn_tcol = (255, 255, 255, 255) if is_sent else (2, 11, 31, 255)
+                draw.rounded_rectangle((snd_x0, snd_y0, snd_x1, snd_y1), radius=18, fill=btn_fill)
+                sb = draw.textbbox((0, 0), btn_txt, font=send_font)
+                stx = snd_x0 + ((snd_x1 - snd_x0) - (sb[2] - sb[0])) // 2
+                draw.text((stx, snd_y0 + 30), btn_txt, font=send_font, fill=btn_tcol)
+
+                # Confirmation pill after click
+                if is_sent:
+                    draw.text((cb_x0 + 36, cb_y0 + 226), "GitHub Link Sent to Comments!", font=small_font, fill=(16, 185, 129, 255))
+                else:
+                    draw.text((cb_x0 + 36, cb_y0 + 226), "Typing reply...", font=small_font, fill=(150, 175, 215, 255))
+
+                # Animated gliding pointer cursor arriving at Send button & clicking!
+                cur_start_x, cur_start_y = in_x0 + 180, cb_y1 + 40
+                cur_end_x, cur_end_y = (snd_x0 + snd_x1) // 2, (snd_y0 + snd_y1) // 2
+                move_prog = _ease_out_cubic(max(0.0, ct - 1.9) / 1.05)
+                cur_x = int(cur_start_x + (cur_end_x - cur_start_x) * move_prog)
+                cur_y = int(cur_start_y + (cur_end_y - cur_start_y) * move_prog)
+                if ct >= 1.9:
+                    _draw_pointer_cursor(draw, cur_x, cur_y, clicked=is_clicking)
+
+            assert proc.stdin is not None
+            proc.stdin.write(frame.convert("RGB").tobytes())
+    finally:
+        if proc.stdin:
+            proc.stdin.close()
+        proc.wait(timeout=120)
+    if proc.returncode != 0:
+        raise RuntimeError(f"FFmpeg animated CTA render failed with code {proc.returncode}")
+    return out_mp4
+
+
 def _render_scene_video_only(
     slide_png: Path,
     duration_sec: float,
@@ -640,8 +894,17 @@ def generate_video(plan: dict[str, Any], run_dir: Path) -> dict[str, Any]:
         # Pad video slightly so xfade overlap never cuts speech
         clip_dur = audio_dur + (trans_dur if idx < len(scenes) - 1 else 0.35)
 
-        _render_slide_frame(scene, idx, len(scenes), width, height, png_path)
-        _render_scene_video_only(png_path, clip_dur, width, height, idx, v_path)
+        is_cta_vertical = (
+            height > width
+            and idx == len(scenes) - 1
+            and any(k in str(scene.get("badge", "")).upper() for k in ("CTA", "NEXT", "OUTRO"))
+        )
+        if is_cta_vertical:
+            print(f"[video_generator] Scene {idx + 1}/{len(scenes)}: rendering MOTION-GRAPHICS animated CTA (traced border + wiggle + slide-up + typing CODE + cursor click)...")
+            _render_animated_cta_scene(scene, idx, len(scenes), clip_dur, width, height, v_path)
+        else:
+            _render_slide_frame(scene, idx, len(scenes), width, height, png_path)
+            _render_scene_video_only(png_path, clip_dur, width, height, idx, v_path)
 
         scene_videos.append(v_path)
         scene_audios.append(mp3_path)
