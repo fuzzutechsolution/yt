@@ -789,6 +789,384 @@ def _render_animated_cta_scene(
     return out_mp4
 
 
+def _render_animated_intro_scene(
+    scene: dict[str, Any],
+    scene_idx: int,
+    total_scenes: int,
+    duration_sec: float,
+    width: int,
+    height: int,
+    out_mp4: Path,
+    fps: int = 30,
+) -> Path:
+    """Suspenseful 30fps animated Intro scene (Shorts & Long):
+    - Subtle pulsing suspense vignette & slow zoom on Flow Pro background
+    - Top red badge drops in with shake
+    - Giant 2-tone headline impacts in line-by-line
+    - Bottom glowing pill slides up with light sweep
+    """
+    import hashlib
+    import math
+
+    is_vertical = height > width
+    total_frames = max(1, int(round(duration_sec * fps)))
+    seed = int(hashlib.md5(str(scene.get("headline", "")).encode("utf-8")).hexdigest()[:6], 16)
+
+    flow_imgs = sorted(
+        p for p in config.FLOW_BG_DIR.glob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+    )
+    if flow_imgs:
+        raw = Image.open(flow_imgs[seed % len(flow_imgs)]).convert("RGBA")
+        bg_base = ImageOps.fit(raw, (width, height), method=Image.Resampling.LANCZOS)
+    else:
+        bg_base = Image.new("RGBA", (width, height), (3, 14, 38, 255))
+
+    dark_tint = Image.new("RGBA", (width, height), (2, 10, 28, 138))
+    bg_base = Image.alpha_composite(bg_base, dark_tint)
+    bdraw = ImageDraw.Draw(bg_base, "RGBA")
+    for gx in range(0, width, 72):
+        bdraw.line([(gx, 0), (gx, height)], fill=(28, 52, 98, 130), width=1)
+    for gy in range(0, height, 72):
+        bdraw.line([(0, gy), (width, gy)], fill=(28, 52, 98, 130), width=1)
+
+    badge_text = str(scene.get("badge") or "SHOCKING TRUTH").upper()
+    cover_top = str(scene.get("headline") or "PYTHON SECRET").upper()
+    cover_bot = str(scene.get("sub_headline") or "WATCH NOW").upper()
+    max_w = width - (150 if is_vertical else 280)
+
+    probe_draw = ImageDraw.Draw(bg_base)
+    def _fit_font(txt: str, start_sz: int) -> ImageFont.ImageFont:
+        sz = start_sz
+        while sz >= 48:
+            f = _load_font(sz, bold=True)
+            lines = _wrap_text(probe_draw, txt, f, max_w)
+            if len(lines) <= 2 and all((probe_draw.textbbox((0, 0), ln, font=f)[2] - probe_draw.textbbox((0, 0), ln, font=f)[0]) <= max_w for ln in lines):
+                return f
+            sz -= 8
+        return _load_font(48, bold=True)
+
+    f_top = _fit_font(cover_top, 112 if is_vertical else 96)
+    f_bot = _fit_font(cover_bot, 102 if is_vertical else 82)
+    bf = _load_font(42 if is_vertical else 34, bold=True)
+    pf = _load_font(34 if is_vertical else 28, bold=True)
+    brand_f = _load_font(28 if is_vertical else 24, bold=True)
+
+    top_lines = _wrap_text(probe_draw, cover_top, f_top, max_w)[:2]
+    bot_lines = _wrap_text(probe_draw, cover_bot, f_bot, max_w)[:2]
+
+    proc = subprocess.Popen(
+        [
+            "ffmpeg", "-y", "-f", "rawvideo", "-vcodec", "rawvideo",
+            "-s", f"{width}x{height}", "-pix_fmt", "rgb24", "-r", str(fps),
+            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-pix_fmt", "yuv420p", str(out_mp4),
+        ],
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    try:
+        for fi in range(total_frames):
+            t = fi / fps
+            frame = bg_base.copy()
+            draw = ImageDraw.Draw(frame, "RGBA")
+
+            # Suspense pulsing red/amber top aura
+            pulse_a = int(38 + 26 * math.sin(t * 5.2))
+            draw.ellipse((-width // 4, -height // 3, width + width // 4, height // 2), fill=(220, 38, 38, pulse_a))
+
+            # Animated top progress bar & brand header
+            pad_x = 70 if is_vertical else 96
+            top_bar_y = 62 if is_vertical else 44
+            seg_w = (width - 2 * pad_x - 10 * (total_scenes - 1)) // total_scenes
+            prog_fill = int(seg_w * min(1.0, t / max(0.5, duration_sec)))
+            for i in range(total_scenes):
+                x0 = pad_x + i * (seg_w + 10)
+                draw.rounded_rectangle((x0, top_bar_y, x0 + seg_w, top_bar_y + 10), radius=5, fill=(60, 78, 118, 255))
+                if i == 0:
+                    draw.rounded_rectangle((x0, top_bar_y, x0 + max(8, prog_fill), top_bar_y + 10), radius=5, fill=(255, 214, 0, 255))
+            draw.text((pad_x, top_bar_y + 34), f"{config.CHANNEL_NAME.upper()}  •  {config.CHANNEL_HANDLE}", font=brand_f, fill=(230, 242, 255, 255))
+
+            # Moving cinematic scanline sweep (0.0s -> 1.4s)
+            if t < 1.8:
+                sweep_y = int(((t / 1.4) % 1.0) * height)
+                draw.rectangle((0, sweep_y, width, sweep_y + 10), fill=(0, 229, 255, 70))
+
+            # Red suspense badge drops in with shake (0.0s -> 0.5s)
+            bp = _ease_out_cubic(t / 0.35)
+            b_shake = int(math.sin(t * 32.0) * 10 * math.exp(-t * 3.0))
+            bb = draw.textbbox((0, 0), badge_text, font=bf)
+            bw = (bb[2] - bb[0]) + 72
+            bx = (width - bw) // 2 + b_shake
+            by = int((310 if is_vertical else 185) - (1.0 - bp) * 90)
+            draw.rounded_rectangle((bx, by, bx + bw, by + (84 if is_vertical else 68)), radius=22, fill=(220, 38, 38, 255), outline=(255, 255, 255, 240), width=4)
+            draw.text((bx + 36, by + (14 if is_vertical else 12)), badge_text, font=bf, fill=(255, 255, 255, 255))
+
+            # Headline line 1 impact (0.18s) & line 2 yellow punch (0.48s)
+            cy = 500 if is_vertical else 320
+            if t >= 0.15:
+                p1 = _ease_out_cubic((t - 0.15) / 0.35)
+                off1 = int((1.0 - p1) * 75)
+                lh1 = int((f_top.size if hasattr(f_top, "size") else 96) * 1.2)
+                for line in top_lines:
+                    lb = draw.textbbox((0, 0), line, font=f_top)
+                    lx = (width - (lb[2] - lb[0])) // 2
+                    draw.text((lx + 6, cy + off1 + 8), line, font=f_top, fill=(0, 0, 0, 220))
+                    draw.text((lx, cy + off1), line, font=f_top, fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(2, 11, 31, 255))
+                    cy += lh1
+            cy += 22
+            if t >= 0.45:
+                p2 = _ease_out_cubic((t - 0.45) / 0.35)
+                shake2 = int(math.sin((t - 0.45) * 26.0) * 10 * math.exp(-(t - 0.45) * 2.8))
+                lh2 = int((f_bot.size if hasattr(f_bot, "size") else 86) * 1.2)
+                for line in bot_lines:
+                    lb = draw.textbbox((0, 0), line, font=f_bot)
+                    lx = (width - (lb[2] - lb[0])) // 2 + shake2
+                    draw.text((lx + 6, cy + 8), line, font=f_bot, fill=(0, 0, 0, 220))
+                    draw.text((lx, cy), line, font=f_bot, fill=(255, 214, 0, 255), stroke_width=7, stroke_fill=(2, 11, 31, 255))
+                    cy += lh2
+
+            # Bottom glowing pill slides up (0.85s)
+            if t >= 0.80:
+                pp = _ease_out_cubic((t - 0.80) / 0.40)
+                py_off = int((1.0 - pp) * 100)
+                pill_txt = "FREE CODE • GITHUB • @FUZZUTECH"
+                pb = draw.textbbox((0, 0), pill_txt, font=pf)
+                pw = (pb[2] - pb[0]) + 72
+                px = (width - pw) // 2
+                py = (cy + 75 if is_vertical else 780) + py_off
+                draw.rounded_rectangle((px, py, px + pw, py + 78), radius=39, fill=(10, 108, 255, 255), outline=(255, 255, 255, 230), width=4)
+                draw.text((px + 36, py + 18), pill_txt, font=pf, fill=(255, 255, 255, 255))
+
+            assert proc.stdin is not None
+            proc.stdin.write(frame.convert("RGB").tobytes())
+    finally:
+        if proc.stdin:
+            proc.stdin.close()
+        proc.wait(timeout=120)
+    if proc.returncode != 0:
+        raise RuntimeError(f"FFmpeg animated Intro render failed with code {proc.returncode}")
+    return out_mp4
+
+
+def _render_animated_content_scene(
+    scene: dict[str, Any],
+    scene_idx: int,
+    total_scenes: int,
+    duration_sec: float,
+    width: int,
+    height: int,
+    out_mp4: Path,
+    fps: int = 30,
+) -> Path:
+    """Animate EVERY object inside middle coding/content scenes at 30fps:
+    - Card zooms in + clockwise traced accent border
+    - Headline slides in + animated underline bar
+    - Bullet cards slide in one-by-one + pulsing numbered circles
+    - VS Code terminal pops in & code LINES TYPE/REVEAL progressively with blinking cursor!
+    """
+    import hashlib
+    import math
+
+    is_vertical = height > width
+    total_frames = max(1, int(round(duration_sec * fps)))
+    seed = int(hashlib.md5(str(scene.get("headline", "")).encode("utf-8")).hexdigest()[:6], 16)
+    is_light = (seed + scene_idx) % 4 == 2
+
+    if is_light:
+        bg_top, card_bg, primary, secondary = (10, 58, 168), (246, 249, 255, 250), (10, 108, 255, 255), (255, 196, 0, 255)
+        title_col, bullet_bg, bullet_outline, bullet_txt, num_tcol = (10, 24, 58, 255), (228, 238, 255, 255), (122, 164, 242, 255), (12, 28, 64, 255), (255, 255, 255, 255)
+    else:
+        bg_top, card_bg, primary, secondary = (3, 16, 42), (9, 22, 52, 242), (255, 214, 0, 255), (29, 138, 255, 255)
+        title_col, bullet_bg, bullet_outline, bullet_txt, num_tcol = (255, 255, 255, 255), (18, 42, 92, 255), (56, 130, 246, 255), (255, 255, 255, 255), (2, 11, 31, 255)
+
+    flow_imgs = sorted(
+        p for p in config.FLOW_BG_DIR.glob("*") if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+    )
+    if flow_imgs:
+        raw = Image.open(flow_imgs[(seed + scene_idx) % len(flow_imgs)]).convert("RGBA")
+        bg_base = ImageOps.fit(raw, (width, height), method=Image.Resampling.LANCZOS)
+        bg_base = Image.alpha_composite(bg_base, Image.new("RGBA", (width, height), bg_top + (125,)))
+    else:
+        bg_base = Image.new("RGBA", (width, height), bg_top + (255,))
+    bdraw = ImageDraw.Draw(bg_base, "RGBA")
+    for gx in range(0, width, 72):
+        bdraw.line([(gx, 0), (gx, height)], fill=(32, 60, 112, 130), width=1)
+    for gy in range(0, height, 72):
+        bdraw.line([(0, gy), (width, gy)], fill=(32, 60, 112, 130), width=1)
+
+    pad_x = 70 if is_vertical else 96
+    top_bar_y = 62 if is_vertical else 44
+    seg_w = (width - 2 * pad_x - 10 * (total_scenes - 1)) // total_scenes
+    for i in range(total_scenes):
+        x0 = pad_x + i * (seg_w + 10)
+        bdraw.rounded_rectangle((x0, top_bar_y, x0 + seg_w, top_bar_y + 10), radius=5, fill=primary if i <= scene_idx else (255, 255, 255, 75))
+    brand_f = _load_font(28 if is_vertical else 24, bold=True)
+    bdraw.text((pad_x, top_bar_y + 34), f"{config.CHANNEL_NAME.upper()}  •  {config.CHANNEL_HANDLE}", font=brand_f, fill=(235, 245, 255, 255))
+    badge_txt = str(scene.get("badge") or f"STEP {scene_idx + 1}").upper()
+    bf = _load_font(26 if is_vertical else 22, bold=True)
+    bb = bdraw.textbbox((0, 0), badge_txt, font=bf)
+    bw = (bb[2] - bb[0]) + 46
+    bdraw.rounded_rectangle((width - pad_x - bw, top_bar_y + 28, width - pad_x, top_bar_y + 74), radius=23, fill=primary)
+    bdraw.text((width - pad_x - bw + 23, top_bar_y + 36), badge_txt, font=bf, fill=num_tcol)
+
+    card_top = 220 if is_vertical else 142
+    card_bot = height - 360 if is_vertical else height - 185
+    cx, cy = width // 2, (card_top + card_bot) // 2
+    card_w, card_h = width - 2 * pad_x, card_bot - card_top
+
+    headline = str(scene.get("headline") or "").strip()
+    bullets = [str(b).strip() for b in (scene.get("bullets") or []) if str(b).strip()]
+    code_lines = [ln for ln in str(scene.get("code") or "").strip().splitlines()][: (7 if is_vertical else 11)]
+    file_label = str(scene.get("filename") or "main.py")
+
+    h_font = _load_font(62 if is_vertical else 52, bold=True)
+    b_font = _load_font(36 if is_vertical else 28, bold=True)
+    num_font = _load_font(26 if is_vertical else 22, bold=True)
+    c_font = _load_font(26 if is_vertical else 22, mono=True)
+    fl_font = _load_font(18, mono=True)
+
+    proc = subprocess.Popen(
+        [
+            "ffmpeg", "-y", "-f", "rawvideo", "-vcodec", "rawvideo",
+            "-s", f"{width}x{height}", "-pix_fmt", "rgb24", "-r", str(fps),
+            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-pix_fmt", "yuv420p", str(out_mp4),
+        ],
+        stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    try:
+        for fi in range(total_frames):
+            t = fi / fps
+            frame = bg_base.copy()
+            draw = ImageDraw.Draw(frame, "RGBA")
+
+            # Card zoom-in + traced accent border
+            zp = _ease_out_cubic(t / 0.45)
+            sc = 0.80 + 0.20 * zp
+            cw, ch = int(card_w * sc), int(card_h * sc)
+            x0, y0, x1, y1 = cx - cw // 2, cy - ch // 2, cx + cw // 2, cy + ch // 2
+            draw.rounded_rectangle((x0, y0, x1, y1), radius=30, fill=card_bg)
+            _draw_traced_rounded_border(draw, (x0, y0, x1, y1), _ease_out_cubic(t / 0.85), primary, width=6)
+
+            inner_x = x0 + (50 if is_vertical else 54)
+            inner_w = (x1 - inner_x) - (50 if is_vertical else 54)
+            cur_y = y0 + (54 if is_vertical else 42)
+
+            # Headline slide-in + animated underline
+            if t >= 0.15:
+                hp = _ease_out_cubic((t - 0.15) / 0.35)
+                hx = inner_x + int((1.0 - hp) * -60)
+                for ln in _wrap_text(draw, headline, h_font, inner_w)[:2]:
+                    draw.text((hx, cur_y), ln, font=h_font, fill=title_col)
+                    cur_y += 74 if is_vertical else 62
+                cur_y += 10
+                draw.rounded_rectangle((inner_x, cur_y, inner_x + int(190 * hp), cur_y + 8), radius=4, fill=primary)
+                cur_y += 38
+
+            # Layout: horizontal 16:9 split when code present, vertical stack otherwise
+            has_code = len(code_lines) > 0
+            if not is_vertical and has_code:
+                left_w = int(inner_w * 0.41)
+                right_x = inner_x + left_w + 40
+                right_w = inner_w - left_w - 40
+                by = cur_y
+                for bi, bullet in enumerate(bullets[:4]):
+                    bstart = 0.45 + bi * 0.35
+                    if t < bstart:
+                        continue
+                    bp = _ease_out_cubic((t - bstart) / 0.35)
+                    b_off = int((1.0 - bp) * 65)
+                    b_lines = _wrap_text(draw, bullet, b_font, left_w - 72)[:2]
+                    bh = len(b_lines) * 38 + 30
+                    draw.rounded_rectangle((inner_x, by + b_off, inner_x + left_w, by + b_off + bh), radius=16, fill=bullet_bg, outline=bullet_outline, width=2)
+                    pr = int(19 * (1.0 + 0.12 * math.sin(t * 7.0 + bi)))
+                    pcx, pcy = inner_x + 30, by + b_off + bh // 2
+                    draw.ellipse((pcx - pr, pcy - pr, pcx + pr, pcy + pr), fill=primary)
+                    draw.text((pcx - 6, pcy - 12), str(bi + 1), font=num_font, fill=num_tcol)
+                    ty = by + b_off + 14
+                    for bl in b_lines:
+                        draw.text((inner_x + 62, ty), bl, font=b_font, fill=bullet_txt)
+                        ty += 38
+                    by += bh + 18
+
+                # Terminal pops up & code lines TYPE progressively!
+                if t >= 0.70:
+                    tp = _ease_out_cubic((t - 0.70) / 0.40)
+                    term_y = cur_y + int((1.0 - tp) * 70)
+                    term_h = max(300, y1 - term_y - 42)
+                    draw.rounded_rectangle((right_x, term_y, right_x + right_w, term_y + term_h), radius=20, fill=(7, 13, 28, 255), outline=secondary, width=3)
+                    draw.rounded_rectangle((right_x, term_y, right_x + right_w, term_y + 44), radius=20, fill=(18, 32, 66, 255))
+                    draw.rectangle((right_x, term_y + 22, right_x + right_w, term_y + 44), fill=(18, 32, 66, 255))
+                    for idx, dc in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+                        draw.ellipse((right_x + 28 + idx * 24 - 6, term_y + 16, right_x + 28 + idx * 24 + 6, term_y + 28), fill=dc + (255,))
+                    draw.text((right_x + 110, term_y + 13), file_label, font=fl_font, fill=(186, 208, 240, 255))
+
+                    code_t = max(0.0, t - 1.0)
+                    total_chars = sum(len(ln) + 1 for ln in code_lines)
+                    chars_show = int(total_chars * min(1.0, code_t / max(2.2, duration_sec * 0.52)))
+                    cy_code = term_y + 62
+                    left = chars_show
+                    for ln in code_lines:
+                        if left <= 0 or cy_code > term_y + term_h - 30:
+                            break
+                        part = ln[:left][:52]
+                        _draw_syntax_line(draw, right_x + 24, cy_code, part, c_font)
+                        left -= len(ln) + 1
+                        cy_code += 31
+            else:
+                for bi, bullet in enumerate(bullets[:3]):
+                    bstart = 0.45 + bi * 0.35
+                    if t < bstart:
+                        continue
+                    bp = _ease_out_cubic((t - bstart) / 0.35)
+                    b_off = int((1.0 - bp) * 65)
+                    b_lines = _wrap_text(draw, bullet, b_font, inner_w - 86)[:2]
+                    bh = len(b_lines) * 48 + 30
+                    draw.rounded_rectangle((inner_x, cur_y + b_off, inner_x + inner_w, cur_y + b_off + bh), radius=18, fill=bullet_bg, outline=bullet_outline, width=2)
+                    pr = int(20 * (1.0 + 0.12 * math.sin(t * 7.0 + bi)))
+                    pcx, pcy = inner_x + 36, cur_y + b_off + bh // 2
+                    draw.ellipse((pcx - pr, pcy - pr, pcx + pr, pcy + pr), fill=primary)
+                    draw.text((pcx - 7, pcy - 13), str(bi + 1), font=num_font, fill=num_tcol)
+                    ty = cur_y + b_off + 14
+                    for bl in b_lines:
+                        draw.text((inner_x + 74, ty), bl, font=b_font, fill=bullet_txt)
+                        ty += 48
+                    cur_y += bh + 20
+
+                if has_code and t >= 0.85 and cur_y < y1 - 210:
+                    tp = _ease_out_cubic((t - 0.85) / 0.40)
+                    term_y = cur_y + 12 + int((1.0 - tp) * 70)
+                    term_h = min(y1 - term_y - 34, 420)
+                    draw.rounded_rectangle((inner_x, term_y, inner_x + inner_w, term_y + term_h), radius=20, fill=(7, 13, 28, 255), outline=secondary, width=3)
+                    draw.rounded_rectangle((inner_x, term_y, inner_x + inner_w, term_y + 44), radius=20, fill=(18, 32, 66, 255))
+                    draw.rectangle((inner_x, term_y + 22, inner_x + inner_w, term_y + 44), fill=(18, 32, 66, 255))
+                    for idx, dc in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+                        draw.ellipse((inner_x + 28 + idx * 24 - 6, term_y + 16, inner_x + 28 + idx * 24 + 6, term_y + 28), fill=dc + (255,))
+                    draw.text((inner_x + 110, term_y + 13), file_label, font=fl_font, fill=(186, 208, 240, 255))
+
+                    code_t = max(0.0, t - 1.15)
+                    total_chars = sum(len(ln) + 1 for ln in code_lines)
+                    chars_show = int(total_chars * min(1.0, code_t / max(2.0, duration_sec * 0.55)))
+                    cy_code = term_y + 62
+                    left = chars_show
+                    for ln in code_lines:
+                        if left <= 0 or cy_code > term_y + term_h - 32:
+                            break
+                        part = ln[:left][:44]
+                        _draw_syntax_line(draw, inner_x + 24, cy_code, part, c_font)
+                        left -= len(ln) + 1
+                        cy_code += 40
+
+            assert proc.stdin is not None
+            proc.stdin.write(frame.convert("RGB").tobytes())
+    finally:
+        if proc.stdin:
+            proc.stdin.close()
+        proc.wait(timeout=120)
+    if proc.returncode != 0:
+        raise RuntimeError(f"FFmpeg animated content render failed with code {proc.returncode}")
+    return out_mp4
+
+
 def _render_scene_video_only(
     slide_png: Path,
     duration_sec: float,
@@ -899,12 +1277,15 @@ def generate_video(plan: dict[str, Any], run_dir: Path) -> dict[str, Any]:
             and idx == len(scenes) - 1
             and any(k in str(scene.get("badge", "")).upper() for k in ("CTA", "NEXT", "OUTRO"))
         )
-        if is_cta_vertical:
-            print(f"[video_generator] Scene {idx + 1}/{len(scenes)}: rendering MOTION-GRAPHICS animated CTA (traced border + wiggle + slide-up + typing CODE + cursor click)...")
+        if idx == 0 and (scene.get("is_cover") or height > width):
+            print(f"[video_generator] Scene {idx + 1}/{len(scenes)}: 30fps SUSPENSE ANIMATED INTRO...")
+            _render_animated_intro_scene(scene, idx, len(scenes), clip_dur, width, height, v_path)
+        elif is_cta_vertical:
+            print(f"[video_generator] Scene {idx + 1}/{len(scenes)}: 30fps MOTION-GRAPHICS CTA (border trace + wiggle + slide-up + typing CODE + cursor click)...")
             _render_animated_cta_scene(scene, idx, len(scenes), clip_dur, width, height, v_path)
         else:
-            _render_slide_frame(scene, idx, len(scenes), width, height, png_path)
-            _render_scene_video_only(png_path, clip_dur, width, height, idx, v_path)
+            print(f"[video_generator] Scene {idx + 1}/{len(scenes)}: 30fps FULL-OBJECT ANIMATED CONTENT (border trace + slide-in bullets + pulsing badges + typing code)...")
+            _render_animated_content_scene(scene, idx, len(scenes), clip_dur, width, height, v_path)
 
         scene_videos.append(v_path)
         scene_audios.append(mp3_path)
