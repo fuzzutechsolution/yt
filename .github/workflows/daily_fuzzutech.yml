@@ -96,6 +96,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: "gemini-3.5-flash-lite"
         run: |
+          echo "GEMINI_API_KEY configured: $([ -n "$GEMINI_API_KEY" ] && echo YES || echo NO)"
           TOPIC_ARG=""
           if [ -n "${{ github.event.inputs.topic }}" ]; then
             TOPIC_ARG='--topic "${{ github.event.inputs.topic }}"'

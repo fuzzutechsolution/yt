@@ -344,19 +344,32 @@ def _render_slide_frame(
         draw.rounded_rectangle((bx, 310, bx + bw, 398), radius=24, fill=(220, 38, 38, 255), outline=(255, 255, 255, 240), width=4)
         draw.text((bx + 36, 326), badge_text, font=bf, fill=(255, 255, 255, 255))
 
-        # MASSIVE 2-tone stacked cover headline (WHITE + BRIGHT YELLOW #FFD600)
+        # MASSIVE 2-tone stacked cover headline (WHITE + BRIGHT YELLOW #FFD600) — auto-fit so text NEVER clips!
         cover_top = str(scene.get("headline") or "PYTHON HACK").upper()
         cover_bot = str(scene.get("sub_headline") or "WATCH NOW").upper()
-        f_huge = _load_font(124, bold=True)
-        cy = 500
-        for txt, col in ((cover_top, (255, 255, 255)), (cover_bot, (255, 214, 0))):
-            for line in _wrap_text(draw, txt, f_huge, width - 120)[:2]:
-                lb = draw.textbbox((0, 0), line, font=f_huge)
+        max_text_w = width - 150
+        def _fit_cover_font(text_str: str, start_size: int = 112) -> ImageFont.ImageFont:
+            sz = start_size
+            while sz >= 56:
+                f = _load_font(sz, bold=True)
+                lines_try = _wrap_text(draw, text_str, f, max_text_w)
+                if len(lines_try) <= 2 and all((draw.textbbox((0, 0), ln, font=f)[2] - draw.textbbox((0, 0), ln, font=f)[0]) <= max_text_w for ln in lines_try):
+                    return f
+                sz -= 8
+            return _load_font(56, bold=True)
+
+        f_top = _fit_cover_font(cover_top, 110)
+        f_bot = _fit_cover_font(cover_bot, 102)
+        cy = 480
+        for txt, col, fnt in ((cover_top, (255, 255, 255), f_top), (cover_bot, (255, 214, 0), f_bot)):
+            line_h = int((fnt.size if hasattr(fnt, "size") else 96) * 1.2)
+            for line in _wrap_text(draw, txt, fnt, max_text_w)[:2]:
+                lb = draw.textbbox((0, 0), line, font=fnt)
                 lx = (width - (lb[2] - lb[0])) // 2
-                draw.text((lx + 6, cy + 8), line, font=f_huge, fill=(0, 0, 0, 220))
-                draw.text((lx, cy), line, font=f_huge, fill=col + (255,), stroke_width=8, stroke_fill=(2, 11, 31, 255))
-                cy += 146
-            cy += 22
+                draw.text((lx + 6, cy + 8), line, font=fnt, fill=(0, 0, 0, 220))
+                draw.text((lx, cy), line, font=fnt, fill=col + (255,), stroke_width=7, stroke_fill=(2, 11, 31, 255))
+                cy += line_h
+            cy += 24
 
         # Glowing bottom pill matching FuzzuTech brand
         pill_txt = "FREE CODE • GITHUB • @FUZZUTECH"

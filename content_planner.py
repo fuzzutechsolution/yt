@@ -351,9 +351,15 @@ def _build_unique_short_script(topic_title: str, short_topic: str, code_filename
 
 
 def _plan_locally(topic_title: str, fmt: str, code_filename: str, project_code: str) -> dict[str, Any]:
-    short_topic = topic_title.split(":")[0].strip()
+    # Clean topic title: remove misleading duration claims & dangling prepositions ('in', 'with', 'for', 'to')
+    short_topic = re.sub(r"\[\s*\d+\s*(?:hours?|hrs?|min)\s*\]", "", topic_title, flags=re.I)
+    short_topic = short_topic.split(":")[0].split("|")[0].strip()
     if len(short_topic) > 54:
-        short_topic = " ".join(short_topic.split()[:7])
+        words = short_topic.split()[:7]
+        dangling = {"in", "with", "to", "for", "of", "from", "and", "or", "by", "on", "at", "a", "an", "the"}
+        while len(words) > 3 and words[-1].lower().strip("-:,") in dangling:
+            words.pop()
+        short_topic = " ".join(words).strip(" -:,")
 
     lower = topic_title.lower()
     is_flutter = "flutter" in lower or "dart" in lower

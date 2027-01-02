@@ -60,21 +60,35 @@ def _wrap_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.ImageFont, 
 
 
 def _smart_thumbnail_headline(plan: dict[str, Any]) -> str:
-    """Create a punchy, unique, high-CTR 2-4 word headline tailored to the topic."""
-    title = str((plan.get("source_topic") or {}).get("title") or plan.get("video_title") or "").lower()
-    if "agent" in title:
-        return "BUILD AI AGENT"
-    if "flutter" in title and "ai" in title:
+    """Create a punchy, unique 2-4 word headline matching the EXACT topic (never repeats generic text!)."""
+    # Prefer Gemini's custom topic-specific thumbnail headline when available
+    gemini_h = str(plan.get("thumbnail_headline") or "").strip().upper()
+    if gemini_h and gemini_h not in ("BUILD THIS NOW", "TECH HACK 2026", "CODE HACK 2026"):
+        return " ".join(gemini_h.split()[:4])
+
+    title = str((plan.get("source_topic") or {}).get("title") or plan.get("video_title") or "")
+    lower = title.lower()
+    if "docker" in lower:
+        return "PYTHON VS DOCKER"
+    if "langgraph" in lower:
+        return "LANGGRAPH AI APP"
+    if "network scanner" in lower:
+        return "NETWORK SCANNER"
+    if "flutter" in lower and "ai" in lower:
         return "FLUTTER + AI APP"
-    if "flutter" in title:
+    if "flutter" in lower:
         return "FLUTTER PRO APP"
-    if any(k in title for k in ("hack", "cyber", "security", "phishing", "scam", "password")):
+    if any(k in lower for k in ("password", "login")):
+        return "PASSWORD GUARD"
+    if any(k in lower for k in ("hack", "cyber", "security", "phishing", "scam")):
         return "CYBER HACK LAB"
-    if "automation" in title or "automate" in title:
-        return "AUTO BOT 2026"
-    if "python" in title:
-        return "PYTHON PROJECT"
-    return str(plan.get("thumbnail_headline") or "BUILD THIS NOW").upper()
+    if "automation" in lower or "automate" in lower:
+        return "AUTO BOT GUIDE"
+
+    # Extract meaningful first 3 words from actual topic title
+    stop = {"how", "to", "the", "a", "an", "in", "with", "for", "from", "of", "and", "why", "im", "i'm", "your"}
+    words = [w.upper().strip(":|,-[]()") for w in title.split() if w.lower().strip(":|,-[]()") not in stop and len(w) >= 2]
+    return " ".join(words[:3]) or "CODING PROJECT"
 
 
 def generate_thumbnail(plan: dict[str, Any], out_path: Path) -> Path:
